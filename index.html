@@ -2,287 +2,585 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jugnu Stories: bedtime stories in your family's language</title>
-<meta name="claude:search" content="A landing page for Jugnu, an early-access app of animated Indian bedtime stories narrated in Hindi with English subtitles. Visitors watch a demo video in a phone frame and join a waitlist form. Night-sky purple and saffron design, like a children's app launch or product waitlist page.">
+<meta name="claude:search" content="A landing page for Jugnu, an early-access app of animated Indian bedtime stories narrated in Hindi with English subtitles. A night-sky page with glowing fireflies, an interactive storybook player with word-by-word Hindi highlighting, and a waitlist form. Night-sky purple and saffron design, like a children's app launch or product waitlist page.">
 <meta name="description" content="Animated Indian stories narrated in warm, natural Hindi, with English subtitles. Safe, calm and ad-free. Join the early access waitlist.">
+<link rel="canonical" href="https://jugnustories.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jugnustories.com/">
 <meta property="og:title" content="Jugnu Stories: bedtime stories in your family's language">
 <meta property="og:description" content="Animated Indian tales in natural Hindi with English subtitles. No ads, made for bedtime.">
-<meta property="og:image" content="assets/demo_hi.jpg">
+<meta property="og:image" content="https://jugnustories.com/assets/demo_hi.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1B1035">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E8590C'/%3E%3Cpath d='M38 14a18 18 0 1 0 12 30A16 16 0 0 1 38 14z' fill='%23FFF3D6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231B1035'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23FFD166' opacity='.35'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23FFE8A3'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root {
-    --night: #1B1035;
-    --night-2: #2A1B52;
-    --saffron: #E8590C;
-    --saffron-soft: #FFA94D;
-    --cream: #FFF8EC;
-    --ink: #2B2238;
-    --muted: #6E6480;
-    --line: #EADFCB;
-    --radius: 22px;
+    --ink: #F6F1FF;
+    --muted: #BEB3DA;
+    --dim: #8F84AE;
+    --saffron: #F06A1F;
+    --saffron-soft: #FFB067;
+    --glow: #FFE08A;
+    --card: rgba(255,255,255,.055);
+    --card-line: rgba(255,255,255,.11);
+    --round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: #07041a; }
   body {
     margin: 0;
     font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
     color: var(--ink);
-    background: var(--cream);
+    background: linear-gradient(180deg, #25134f 0, #1f1046 480px, #170d36 980px, #150c33 2200px, #0d0824 4200px, #07041a 6200px);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3, .logo, .btn, .round { font-family: var(--round); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; position: relative; }
+  main, header, footer { position: relative; z-index: 1; }
+
+  /* Sky layer: stars and fireflies on one canvas behind the page */
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  /* Bedtime mode overlay */
+  #bedtime { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+    background: radial-gradient(120% 90% at 50% 40%, rgba(255,150,60,.10), rgba(40,10,0,.42)); mix-blend-mode: multiply; }
+  html.bedtime #bedtime { opacity: 1; }
+
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
-    background: var(--saffron); color: #fff; text-decoration: none; border: 0;
-    font: inherit; font-weight: 700; padding: 15px 26px; border-radius: 16px; cursor: pointer;
-    box-shadow: 0 10px 24px -10px rgba(232, 89, 12, .7);
-    transition: transform .15s ease, box-shadow .15s ease;
+    background: linear-gradient(180deg, #FF8A3D, var(--saffron)); color: #fff; text-decoration: none; border: 0;
+    font-size: 18px; font-weight: 800; padding: 16px 28px; border-radius: 18px; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 12px 30px -10px rgba(240,106,31,.85), 0 0 60px -15px rgba(255,176,103,.6);
+    transition: transform .18s ease, box-shadow .18s ease;
   }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(232, 89, 12, .8); }
-  .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--saffron-soft); outline-offset: 2px; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.16) inset, 0 16px 34px -10px rgba(240,106,31,.95), 0 0 80px -10px rgba(255,176,103,.75); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, .w[tabindex]:focus-visible, summary:focus-visible, a:focus-visible {
+    outline: 3px solid var(--saffron-soft); outline-offset: 3px; }
+
+  /* Nav */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 23px; text-decoration: none; }
+  .logo small { font-weight: 700; opacity: .65; font-size: 16px; }
+  .bug { width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle, #FFF6C9 0 22%, #FFD166 30%, rgba(255,209,102,.25) 52%, transparent 70%);
+    animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { filter: brightness(.65); transform: scale(.92); } }
+  .nav-right { display: flex; gap: 14px; align-items: center; }
+  .moon-btn {
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.07); color: var(--ink);
+    border: 1px solid var(--card-line); border-radius: 999px; padding: 8px 14px 8px 10px; font: 700 14px/1 var(--round); cursor: pointer;
+  }
+  .moon-btn .m { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset -5px -2px 0 0 #FFE08A; transform: rotate(-20deg); transition: box-shadow .5s; }
+  html.bedtime .moon-btn { background: rgba(255,176,103,.18); border-color: rgba(255,176,103,.45); }
+  html.bedtime .moon-btn .m { box-shadow: inset -9px -3px 0 0 #FFB067; }
+  .nav-cta { color: var(--ink); text-decoration: none; font-weight: 700; opacity: .9; font-size: 15px; }
 
   /* Hero */
-  .hero {
-    background:
-      radial-gradient(1200px 500px at 85% -10%, rgba(255,169,77,.35), transparent 60%),
-      radial-gradient(800px 400px at 0% 110%, rgba(108,92,231,.45), transparent 60%),
-      linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
-    color: #fff; overflow: hidden; position: relative;
-  }
-  .stars { position: absolute; inset: 0; pointer-events: none; }
-  .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .6; animation: twinkle 3s ease-in-out infinite; }
-  @keyframes twinkle { 50% { opacity: .15; } }
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; position: relative; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: .2px; }
-  .logo .moon { width: 30px; height: 30px; border-radius: 50%; background: var(--saffron); position: relative; overflow: hidden; }
-  .logo .moon::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #FFF3D6; left: 10px; top: 3px; }
-  .logo small { font-weight: 600; opacity: .7; font-size: 15px; }
-  nav a.link { color: #fff; opacity: .85; text-decoration: none; font-weight: 600; }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 34px 0 90px; position: relative; }
-  .eyebrow { display: inline-block; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
-  h1 { font-size: clamp(38px, 5.2vw, 62px); line-height: 1.06; margin: 18px 0 8px; letter-spacing: -.5px; }
-  h1 .accent { color: var(--saffron-soft); }
-  .hindi { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; color: #FFE8CC; margin: 0 0 18px; }
-  .lead { font-size: 19px; opacity: .88; max-width: 540px; margin: 0 0 28px; }
-  .hero-note { font-size: 14px; opacity: .7; margin-top: 14px; }
+  .hero { position: relative; overflow: hidden; min-height: min(100svh, 980px); display: flex; flex-direction: column; }
+  .glow-horizon { position: absolute; left: -10%; right: -10%; bottom: 60px; height: 420px; pointer-events: none;
+    background: radial-gradient(60% 70% at 50% 100%, rgba(255,140,60,.55), rgba(240,106,31,.18) 45%, transparent 70%); }
+  .moon { position: absolute; right: max(2%, calc(50% - 690px)); top: 96px; width: 110px; height: 110px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 38% 36%, #FFF9E6, #FFE6A8 55%, #F2C46B);
+    box-shadow: 0 0 60px 10px rgba(255,224,138,.28), 0 0 160px 40px rgba(255,224,138,.12); }
+  .moon::before, .moon::after { content: ""; position: absolute; border-radius: 50%; background: rgba(214,170,90,.28); }
+  .moon::before { width: 22px; height: 22px; left: 26px; top: 50px; }
+  .moon::after { width: 14px; height: 14px; left: 62px; top: 30px; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; padding: 26px 0 220px; position: relative; flex: 1; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid var(--card-line);
+    padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 12px 3px rgba(255,224,138,.8); animation: pulse 1.8s infinite; }
+  h1 { font-size: clamp(40px, 5.6vw, 70px); line-height: 1.02; margin: 18px 0 14px; letter-spacing: -1px; font-weight: 900; }
+  h1 .accent { background: linear-gradient(90deg, #FFE08A, #FFB067 45%, #FF8A3D); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(255,176,103,.35)); }
+  .once { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; min-height: 48px; }
+  .once .phrase { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; color: #FFE7C2; transition: opacity .5s, transform .5s, filter .5s; display: inline-block; }
+  .once .phrase.out { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  .once .lang-tag { font-size: 13px; color: var(--dim); font-weight: 700; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 540px; margin: 0 0 28px; }
+  .hero-note { font-size: 14px; color: var(--dim); margin-top: 14px; }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .ghost { color: var(--ink); text-decoration: none; font-weight: 700; padding: 14px 8px; display: inline-flex; gap: 10px; align-items: center; }
+  .ghost .play { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.35); }
 
-  /* Phone with demo video */
+  .phone-wrap { position: relative; }
   .phone {
-    width: min(330px, 80vw); margin: 0 auto; position: relative;
-    border-radius: 46px; padding: 12px; background: #0d0920;
-    box-shadow: 0 0 0 2px #3c2d6b, 0 40px 80px -20px rgba(0,0,0,.6), 0 0 120px -20px rgba(255,169,77,.35);
+    width: min(320px, 74vw); margin: 0 auto; position: relative; animation: floaty 7s ease-in-out infinite;
+    border-radius: 48px; padding: 11px; background: linear-gradient(160deg, #2c2152, #0d0920 40%);
+    box-shadow: 0 0 0 1.5px #44357a, 0 50px 90px -25px rgba(0,0,0,.8), 0 0 140px -10px rgba(255,176,103,.35);
   }
-  .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 36px; display: block; background: #2A1B52; }
+  .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 38px; display: block; background: #2A1B52; }
   .sound {
-    position: absolute; right: 26px; top: 64px;
-    background: rgba(27,16,53,.8); color: #fff; border: 1px solid rgba(255,255,255,.3);
-    font: inherit; font-size: 14px; font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer;
-    backdrop-filter: blur(6px);
+    position: absolute; right: 24px; top: 30px; z-index: 3;
+    background: rgba(27,16,53,.88); color: #fff; border: 1px solid rgba(255,255,255,.3);
+    font: 700 14px/1 var(--round); padding: 10px 15px; border-radius: 999px; cursor: pointer;
   }
+  .float-tag { position: absolute; font: 700 14px/1.25 var(--round); padding: 10px 14px; border-radius: 14px; background: rgba(23,14,50,.94);
+    border: 1px solid var(--card-line); white-space: nowrap; box-shadow: 0 14px 30px -14px rgba(0,0,0,.7);
+    animation: bob 5s ease-in-out infinite; text-align: left; }
+  .float-tag b { color: var(--glow); }
+  .ft1 { left: -40px; top: 24%; }
+  .ft2 { right: -44px; top: 60%; animation-delay: -2.5s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  @keyframes floaty { 50% { transform: translateY(-12px); } }
+
+  .land { position: absolute; left: 0; right: 0; bottom: -2px; height: 300px; pointer-events: none; }
+  .land svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .scroll-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; padding: 6px; }
+  .scroll-hint span { display: block; width: 2px; height: 30px; background: linear-gradient(var(--glow), transparent); border-radius: 2px; animation: drip 2s infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
   /* Sections */
-  section { padding: 84px 0; }
-  .section-head { max-width: 680px; margin-bottom: 40px; }
-  .kicker { color: var(--saffron); font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; font-size: 13px; }
-  h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.3px; }
+  section { padding: 96px 0; position: relative; }
+  .section-head { max-width: 700px; margin-bottom: 44px; }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .kicker { color: var(--saffron-soft); font-weight: 800; text-transform: uppercase; letter-spacing: 1.6px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; }
+  .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px 2px rgba(255,224,138,.7); }
+  h2 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; margin: 10px 0 14px; letter-spacing: -.6px; font-weight: 900; }
   .sub { color: var(--muted); font-size: 18px; margin: 0; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-  .card h3 { margin: 14px 0 6px; font-size: 21px; }
-  .card p { margin: 0; color: var(--muted); }
-  .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #FFF1E3; }
-  .icon svg { width: 26px; height: 26px; }
 
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
-  .step { padding: 24px 24px 24px 72px; position: relative; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
-  .step::before {
-    counter-increment: step; content: counter(step);
-    position: absolute; left: 22px; top: 22px; width: 36px; height: 36px; border-radius: 50%;
-    background: var(--night); color: #fff; font-weight: 800; display: grid; place-items: center;
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .reveal.d1 { transition-delay: .1s; } .js .reveal.d2 { transition-delay: .2s; } .js .reveal.d3 { transition-delay: .3s; }
+
+  /* Storybook player */
+  .book {
+    display: grid; grid-template-columns: 1fr 1fr; border-radius: 30px; overflow: hidden; position: relative;
+    background: #FFF6E6; color: #2B2238;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 40px 90px -30px rgba(0,0,0,.85), 0 0 120px -30px rgba(255,176,103,.45);
   }
-  .step h3 { margin: 4px 0 4px; font-size: 19px; }
-  .step p { margin: 0; color: var(--muted); }
+  .book::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 40px; transform: translateX(-50%); pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(120,80,30,.14) 45%, rgba(120,80,30,.22) 50%, rgba(120,80,30,.14) 55%, transparent); }
+  .page-art { background: linear-gradient(180deg, #FFD9A0, #FFE9C4 60%, #FFF0D6); position: relative; min-height: 400px; }
+  .page-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .page-text { padding: 34px 38px 28px; display: flex; flex-direction: column; }
+  .page-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .story-title { font: 800 14px/1.2 var(--round); color: #9A5B22; text-transform: uppercase; letter-spacing: 1.2px; }
+  .seg { display: inline-flex; background: #F1E3CA; border-radius: 999px; padding: 3px; }
+  .seg button { border: 0; background: transparent; font: 700 14px/1 var(--round); padding: 8px 13px; border-radius: 999px; cursor: pointer; color: #6E5A3E; }
+  .seg button[aria-pressed=true] { background: #2B2238; color: #fff; }
+  .line { font-size: clamp(24px, 2.6vw, 31px); line-height: 1.55; font-weight: 600; margin: 24px 0 8px; min-height: 3.2em; }
+  .w { transition: color .15s, background .15s; border-radius: 8px; padding: 0 2px; margin: 0 -2px; }
+  .w.on { color: #E8590C; }
+  .w.done { color: #2B2238; }
+  .w.todo { color: #B6A68E; }
+  .w.g { border-bottom: 2.5px dotted #E8A15C; cursor: pointer; }
+  .w.g:hover { background: #FFE7C7; }
+  .trans { color: #7A6A58; font-size: 17px; margin: 0; min-height: 3em; }
+  .gloss { min-height: 52px; margin: 10px 0 0; }
+  .gloss-card { display: inline-flex; gap: 12px; align-items: baseline; flex-wrap: wrap; background: #2B2238; color: #fff; padding: 10px 16px; border-radius: 14px;
+    font-size: 16px; animation: popin .25s ease; }
+  .gloss-card b { font-size: 20px; color: #FFD9A0; }
+  .gloss-card i { color: #BEB3DA; font-style: normal; }
+  .gloss-hint { color: #A08F78; font-size: 14px; }
+  @keyframes popin { from { transform: scale(.9); opacity: 0; } }
+  .controls { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; }
+  .ctl { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #E2D1B4; background: #fff; display: grid; place-items: center; cursor: pointer; color: #2B2238; padding: 0; }
+  .ctl.big { width: 62px; height: 62px; border: 0; background: linear-gradient(180deg, #FF8A3D, #E8590C); color: #fff; box-shadow: 0 10px 22px -8px rgba(232,89,12,.8); }
+  .ctl svg { width: 20px; height: 20px; }
+  .ctl.big svg { width: 26px; height: 26px; }
+  .dots { display: flex; gap: 6px; margin-left: auto; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #E9D9BE; transition: background .3s, transform .3s; }
+  .dots i.on { background: #E8590C; transform: scale(1.3); }
+  .dots i.seen { background: #F2B37C; }
+  #crow { transition: transform 1.3s cubic-bezier(.45,.05,.25,1); }
+  #crowBody { transition: transform .4s; }
+  #water { transition: y 1.4s ease, height 1.4s ease; }
+  #pebbles circle, #sparkle { transition: opacity .5s; }
+  .flap { transform-box: fill-box; transform-origin: 80% 90%; animation: flap .3s ease-in-out infinite alternate; }
+  .resting .flap { animation: none; }
+  @keyframes flap { to { transform: rotate(32deg) scaleY(.6); } }
 
-  .library { background: linear-gradient(180deg, #FFF1DF, var(--cream)); }
-  .tales { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .tale { border-radius: 20px; padding: 22px 20px; color: #fff; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
-  .tale b { font-size: 20px; line-height: 1.2; }
-  .tale span { opacity: .85; font-size: 14px; }
-  .tale::after { content: ""; position: absolute; width: 140px; height: 140px; border-radius: 50%; right: -40px; top: -50px; background: rgba(255,255,255,.14); }
-  .t1 { background: linear-gradient(135deg, #E8590C, #C2410C); }
-  .t2 { background: linear-gradient(135deg, #2F9E44, #237032); }
-  .t3 { background: linear-gradient(135deg, #6C5CE7, #4C3DB8); }
-  .t4 { background: linear-gradient(135deg, #D6336C, #A61E4D); }
-  .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-  .lang { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 15px; }
-  .lang.live { background: var(--night); color: #fff; border-color: var(--night); }
+  /* Feature cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--card-line); border-radius: 26px; padding: 30px 28px; position: relative; overflow: hidden; backdrop-filter: blur(6px); }
+  .card::before { content: ""; position: absolute; width: 200px; height: 200px; right: -70px; top: -80px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,176,103,.22), transparent 65%); }
+  .card h3 { margin: 18px 0 8px; font-size: 22px; }
+  .card p { margin: 0; color: var(--muted); }
+  .ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center;
+    background: linear-gradient(160deg, rgba(255,176,103,.25), rgba(255,176,103,.06)); border: 1px solid rgba(255,176,103,.3); }
+  .ico svg { width: 28px; height: 28px; }
+
+  /* Bedtime ritual */
+  .ritual { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+  .ritual::before { content: ""; position: absolute; left: 17%; right: 17%; top: 39px; height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(255,224,138,.5) 0 8px, transparent 8px 18px); }
+  .r-step { text-align: center; padding: 0 18px; position: relative; }
+  .r-ico { width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 18px; display: grid; place-items: center; font-size: 34px;
+    background: radial-gradient(circle, #2e1d63, #1b1040); border: 1px solid rgba(255,224,138,.35); box-shadow: 0 0 40px -6px rgba(255,224,138,.35); position: relative; }
+  .r-step h3 { margin: 0 0 6px; font-size: 21px; }
+  .r-step p { margin: 0 auto; color: var(--muted); max-width: 290px; }
+  .try-bed { margin-top: 44px; text-align: center; }
+  .try-bed .moon-btn { font-size: 16px; padding: 12px 20px 12px 14px; }
+
+  /* Library shelf */
+  .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; perspective: 1000px; }
+  .tale { border-radius: 22px; overflow: hidden; position: relative; transform-style: preserve-3d; transition: transform .3s ease-out;
+    box-shadow: 0 24px 50px -24px rgba(0,0,0,.9); display: block; }
+  .tale .art { aspect-ratio: 4 / 4.6; display: block; width: 100%; }
+  .tale .meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 18px; background: linear-gradient(transparent, rgba(10,6,26,.9) 45%); }
+  .tale .meta span { font-size: 13px; color: var(--muted); font-weight: 700; display: block; }
+  .tale .meta b { font: 800 19px/1.2 var(--round); display: block; }
+  .tale .meta em { font-style: normal; font-size: 15px; color: #FFE7C2; }
+  .badge { position: absolute; top: 14px; left: 14px; font: 800 12px/1 var(--round); padding: 7px 10px; border-radius: 999px; background: rgba(10,6,26,.6); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(4px); }
+  .badge.live { background: var(--saffron); border-color: transparent; }
+  a.tale { text-decoration: none; }
+
+  .lang-orbit { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .lang { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--card-line); background: var(--card); font-weight: 700; font-size: 15px; display: inline-flex; gap: 8px; align-items: baseline; }
+  .lang small { color: var(--dim); font-weight: 600; }
+  .lang.live { background: linear-gradient(180deg, #FF8A3D, var(--saffron)); border-color: transparent; }
+  .lang.live small { color: #FFE7D3; }
 
   /* Waitlist */
-  .waitlist { background: linear-gradient(180deg, var(--night), var(--night-2)); color: #fff; }
-  .wl-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
-  .waitlist .sub { color: #D9D2F0; }
-  .perks { list-style: none; padding: 0; margin: 24px 0 0; }
-  .perks li { padding-left: 32px; position: relative; margin: 10px 0; }
-  .perks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 18px; height: 18px; border-radius: 50%; background: var(--saffron-soft); box-shadow: inset 0 0 0 5px var(--night-2); }
-  form { background: #fff; color: var(--ink); border-radius: 26px; padding: 30px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .wl-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 54px; align-items: center; }
+  .jar-wrap { text-align: center; }
+  .jar-wrap svg { width: min(260px, 64vw); height: auto; overflow: visible; display: block; margin: 22px auto 0; }
+  .ff { animation: ffglow 2.4s ease-in-out infinite; }
+  @keyframes ffglow { 50% { opacity: .35; } }
+  .ff-move { animation: ffmove 6s ease-in-out infinite; }
+  @keyframes ffmove { 25% { transform: translate(8px,-10px); } 50% { transform: translate(-6px,-4px); } 75% { transform: translate(4px,8px); } }
+  .new-ff { animation: newff 1.8s cubic-bezier(.3,.6,.2,1) both; }
+  @keyframes newff { from { transform: translate(170px, -200px) scale(2); opacity: 0; } 30% { opacity: 1; } }
+  .perks { list-style: none; padding: 0; margin: 22px 0 0; text-align: left; display: inline-block; }
+  .perks li { padding-left: 30px; position: relative; margin: 10px 0; }
+  .perks li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 12px 3px rgba(255,224,138,.6); }
+  form { background: #FFF8EC; color: #2B2238; border-radius: 28px; padding: 32px; position: relative;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 40px 80px -30px rgba(0,0,0,.85), 0 0 120px -30px rgba(255,176,103,.4); }
   label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 6px; }
   .field { margin-bottom: 18px; }
-  input[type=email], select {
-    width: 100%; font: inherit; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFFCF7; color: var(--ink);
-  }
+  input[type=email], select { width: 100%; font: inherit; padding: 13px 14px; border-radius: 12px; border: 1.5px solid #EADFCB; background: #FFFCF7; color: #2B2238; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { margin: 0; }
   .chip input { position: absolute; opacity: 0; pointer-events: none; }
-  .chip span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; font-size: 15px; cursor: pointer; user-select: none; }
-  .chip input:checked + span { background: var(--night); color: #fff; border-color: var(--night); }
+  .chip span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #EADFCB; font-weight: 600; font-size: 15px; cursor: pointer; user-select: none; background: #fff; }
+  .chip input:checked + span { background: #2B2238; color: #fff; border-color: #2B2238; }
   .chip input:focus-visible + span { outline: 3px solid var(--saffron-soft); outline-offset: 2px; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   form .btn { width: 100%; justify-content: center; margin-top: 6px; }
-  .fine { font-size: 13px; color: var(--muted); margin: 12px 0 0; text-align: center; }
-  .thanks { display: none; text-align: center; padding: 30px 10px; }
-  .thanks h3 { font-size: 26px; margin: 10px 0 6px; }
-  .waitlist .thanks .sub { color: var(--muted); }
+  .fine { font-size: 13px; color: #6E6480; margin: 12px 0 0; text-align: center; }
+  .thanks { display: none; text-align: center; padding: 34px 10px; }
+  .thanks h3 { font-size: 28px; margin: 10px 0 8px; }
+  .thanks p { color: #6E6480; margin: 0 auto; max-width: 380px; }
+  .thanks .btn { width: auto; margin-top: 22px; }
   .error { color: #C92A2A; font-size: 14px; margin-top: 10px; display: none; }
 
-  .faq { max-width: 780px; }
-  details { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; }
-  summary { font-weight: 700; cursor: pointer; font-size: 18px; }
-  details p { color: var(--muted); margin: 10px 0 0; }
+  /* FAQ */
+  .faq { max-width: 800px; margin: 0 auto; }
+  details { background: var(--card); border: 1px solid var(--card-line); border-radius: 20px; padding: 0 24px; margin-bottom: 12px; transition: background .3s; }
+  details[open] { background: rgba(255,255,255,.08); }
+  summary { font: 800 18px/1.3 var(--round); cursor: pointer; padding: 20px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--saffron-soft); font-size: 24px; line-height: 1; transition: transform .3s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 0 0 20px; }
 
-  footer { padding: 36px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer { padding: 40px 0 44px; color: var(--dim); font-size: 14px; text-align: center; }
+  footer .big { font: 900 clamp(28px, 4vw, 40px)/1.2 var(--round); color: var(--ink); margin: 0 0 6px; }
+  footer .big span { color: var(--glow); }
+  footer .links { margin-top: 24px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .hero-grid, .wl-grid { grid-template-columns: 1fr; }
-    .hero-grid { padding-bottom: 70px; text-align: center; }
+    .hero-grid { padding: 10px 0 190px; text-align: center; gap: 44px; }
     .lead { margin-left: auto; margin-right: auto; }
-    .cards, .steps { grid-template-columns: 1fr; }
-    .tales { grid-template-columns: 1fr 1fr; }
-    section { padding: 64px 0; }
+    .once, .hero-actions { justify-content: center; }
+    .moon { width: 64px; height: 64px; top: 84px; right: 5%; }
+    .moon::before { width: 13px; height: 13px; left: 15px; top: 30px; } .moon::after { width: 8px; height: 8px; left: 36px; top: 18px; }
+    .book { grid-template-columns: 1fr; }
+    .book::after { display: none; }
+    .page-art { min-height: 260px; }
+    .cards { grid-template-columns: 1fr; }
+    .ritual { grid-template-columns: 1fr; gap: 34px; }
+    .ritual::before { display: none; }
+    .shelf { grid-template-columns: 1fr 1fr; }
+    section { padding: 72px 0; }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
     .row { grid-template-columns: 1fr; }
-    form { padding: 22px; }
-    nav a.link { display: none; }
+    form { padding: 24px 20px; }
+    .nav-cta { display: none; }
+    .moon-btn { padding: 8px 10px; }
+    #bedLabel { display: none; }
+    .page-text { padding: 24px 20px 20px; }
+    .float-tag { font-size: 12px; padding: 8px 10px; }
+    .ft1 { left: -18px; } .ft2 { right: -18px; }
+    .shelf { gap: 12px; }
+    .tale .meta { padding: 30px 12px 12px; } .tale .meta b { font-size: 15px; } .tale .meta em { font-size: 13px; } .tale .meta span { font-size: 11px; }
+    .badge { top: 10px; left: 10px; font-size: 11px; }
+    .moon, .wide-only { display: none; }
+    .dots { gap: 4px; } .dots i { width: 6px; height: 6px; }
+    .controls { gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .stars i { animation: none; }
     html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    .js .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="bedtime" aria-hidden="true"></div>
 
-<header class="hero">
-  <div class="stars" aria-hidden="true" id="stars"></div>
-  <div class="wrap">
+<header class="hero" id="top">
+  <div class="glow-horizon" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true" data-depth="0.15"></div>
+  <div class="wrap" style="width:100%">
     <nav>
-      <div class="logo"><span class="moon" aria-hidden="true"></span> Jugnu <small>जुगनू</small></div>
-      <a class="link" href="#waitlist">Get early access →</a>
+      <a class="logo" href="#top"><span class="bug" aria-hidden="true"></span> Jugnu <small>जुगनू</small></a>
+      <div class="nav-right">
+        <a class="nav-cta" href="#waitlist">Get early access →</a>
+        <button class="moon-btn" id="bedBtn" type="button" aria-pressed="false" aria-label="Bedtime mode" title="Try bedtime mode: warms and dims the screen"><span class="m" aria-hidden="true"></span><span id="bedLabel">Bedtime mode</span></button>
+      </div>
     </nav>
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">Early access · Hindi stories now, more languages next</span>
+        <span class="eyebrow"><i aria-hidden="true"></i> Early access<span class="wide-only">· Hindi first, more languages next</span></span>
         <h1>Bedtime stories in <span class="accent">your family's language</span></h1>
-        <p class="hindi">कहानियाँ, अपनी भाषा में</p>
-        <p class="lead">Animated Indian tales read in a warm, natural Hindi voice, with English subtitles, so your child enjoys the story and learns the language at the same time. No ads. Made for bedtime.</p>
-        <a class="btn" href="#waitlist">Join the waitlist
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <p class="hero-note">Free early access for the first families who sign up.</p>
+        <div class="once">
+          <span class="phrase round" id="phrase" lang="hi">एक बार की बात है…</span>
+          <span class="lang-tag" id="phraseLang">Hindi · once upon a time</span>
+        </div>
+        <p class="lead">Classic Indian tales, gently animated and read in a warm, natural voice, with English subtitles. Your child drifts off to the stories you grew up with, and picks up the language along the way.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#waitlist">Join the waitlist
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="ghost" href="#listen"><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span>Hear a story</a>
+        </div>
+        <p class="hero-note">Free early access for the first families. No ads, ever.</p>
       </div>
-      <div>
-        <div class="phone">
+      <div class="phone-wrap">
+        <div class="phone" id="phone">
           <video id="demo" src="assets/demo_hi.mp4" poster="assets/demo_hi.jpg" autoplay muted loop playsinline preload="metadata"
                  aria-label="Demo: The Thirsty Crow, narrated in Hindi with English subtitles"></video>
           <button class="sound" id="sound" type="button">🔊 Tap for sound</button>
+          <div class="float-tag ft1" aria-hidden="true">🌙 <b>No ads.</b> Ever.</div>
+          <div class="float-tag ft2" aria-hidden="true">✨ Words light up<br>as they're read</div>
         </div>
       </div>
     </div>
   </div>
+  <div class="land" aria-hidden="true">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+      <g data-depth="0.14">
+        <path d="M0 170 C 160 120, 300 150, 430 128 S 700 90, 860 130 S 1150 110, 1260 135 S 1400 120, 1440 128 V300 H0Z" fill="#33215f"/>
+      </g>
+      <g data-depth="0.07">
+        <path d="M0 210 C 200 170, 330 200, 520 176 S 820 150, 980 186 S 1260 160, 1440 182 V300 H0Z" fill="#251650"/>
+        <g transform="translate(1030 136)" fill="#251650">
+          <path d="M0 44 V22 h8 l8 -16 8 16 h8 V44Z"/>
+          <path d="M16 6 v-12" stroke="#251650" stroke-width="2"/>
+          <path d="M16 -6 l9 4 -9 3z" fill="#F06A1F"/>
+        </g>
+      </g>
+      <g>
+        <g transform="translate(220 86)" fill="#170d36">
+          <rect x="70" y="80" width="26" height="120" rx="6"/>
+          <circle cx="30" cy="62" r="52"/><circle cx="95" cy="40" r="62"/><circle cx="160" cy="70" r="48"/><circle cx="70" cy="94" r="40"/><circle cx="130" cy="98" r="38"/>
+          <path d="M20 100 v86 M44 112 v76 M140 112 v74 M175 100 v84" stroke="#170d36" stroke-width="3"/>
+        </g>
+        <path d="M0 250 C 240 220, 420 240, 640 226 S 1000 214, 1200 236 S 1380 228, 1440 232 V300 H0Z" fill="#170d36"/>
+        <g transform="translate(1180 180)">
+          <path d="M0 58 V26 L40 0 L80 26 V58Z" fill="#170d36"/>
+          <path d="M-8 30 L40 -6 L88 30" stroke="#170d36" stroke-width="8" fill="none" stroke-linejoin="round"/>
+          <rect x="46" y="28" width="20" height="16" rx="3" fill="#FFB050" opacity=".55" style="filter:blur(7px)"/>
+          <rect x="48" y="30" width="16" height="13" rx="2" fill="#FFC46B"/>
+          <path d="M56 30 v13 M48 36.5 h16" stroke="#170d36" stroke-width="1.5"/>
+          <rect x="18" y="34" width="16" height="24" rx="2" fill="#0e0824"/>
+        </g>
+      </g>
+      <path d="M0 278 C 300 262, 560 274, 820 266 S 1260 258, 1440 270 V300 H0Z" fill="#170d36"/>
+    </svg>
+  </div>
+  <a class="scroll-hint" href="#listen" aria-label="Scroll to the story"><span></span></a>
 </header>
 
 <main>
+  <!-- Interactive storybook -->
+  <section id="listen">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="kicker">Hear it for yourself</div>
+        <h2>Press play. Tap any <span style="border-bottom:3px dotted var(--saffron-soft)">dotted word</span>.</h2>
+        <p class="sub">This is the real narration from the app: <i>The Thirsty Crow</i>, read in natural Hindi. Words light up as they're spoken, so children connect sound, script and meaning.</p>
+      </div>
+      <div class="book reveal d1">
+        <div class="page-art">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a crow and a clay pot in a garden">
+            <defs>
+              <clipPath id="potClip"><path d="M218 150 h64 q-4 14 8 30 q24 32 0 66 q-10 12 -40 12 q-30 0 -40 -12 q-24 -34 0 -66 q12 -16 8 -30z"/></clipPath>
+              <radialGradient id="sunG"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".55" stop-color="#FFC24D"/><stop offset="1" stop-color="#FFC24D" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g><circle cx="330" cy="62" r="70" fill="url(#sunG)" opacity=".7"/><circle cx="330" cy="62" r="30" fill="#FFD25E"/></g>
+            <g fill="#fff" opacity=".85"><ellipse cx="90" cy="60" rx="34" ry="12"/><ellipse cx="112" cy="52" rx="22" ry="14"/><ellipse cx="200" cy="96" rx="26" ry="9"/></g>
+            <path d="M0 238 C 90 222, 180 232, 260 226 S 360 220, 400 228 V300 H0Z" fill="#E9B46B"/>
+            <path d="M0 262 C 120 252, 220 266, 400 254 V300 H0Z" fill="#D99A4E"/>
+            <g fill="#8BB15A"><path d="M30 240 q4 -16 8 0z"/><path d="M42 242 q5 -20 9 0z"/><path d="M110 236 q4 -14 8 0z"/><path d="M362 238 q5 -18 9 0z"/></g>
+            <path d="M218 150 h64 q-4 14 8 30 q24 32 0 66 q-10 12 -40 12 q-30 0 -40 -12 q-24 -34 0 -66 q12 -16 8 -30z" fill="#C9622E"/>
+            <g clip-path="url(#potClip)">
+              <rect id="water" x="190" y="236" width="120" height="40" fill="#5DB7F5" opacity=".92"/>
+              <g id="pebbles" fill="#8D7B6A">
+                <circle cx="232" cy="254" r="7" opacity="0"/><circle cx="250" cy="256" r="8" opacity="0"/><circle cx="268" cy="253" r="7" opacity="0"/>
+                <circle cx="241" cy="245" r="6.5" opacity="0"/><circle cx="259" cy="244" r="7" opacity="0"/><circle cx="250" cy="234" r="6" opacity="0"/>
+              </g>
+            </g>
+            <path d="M218 150 h64 q-4 14 8 30 q24 32 0 66 q-10 12 -40 12 q-30 0 -40 -12 q-24 -34 0 -66 q12 -16 8 -30z" fill="none" stroke="#8E3F18" stroke-width="4"/>
+            <path d="M226 200 q24 8 48 0" stroke="#F0A070" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+            <rect x="212" y="144" width="76" height="10" rx="5" fill="#B4521F"/>
+            <g fill="#9C8A78"><circle cx="330" cy="248" r="7"/><circle cx="344" cy="250" r="6"/><circle cx="337" cy="240" r="6"/><circle cx="352" cy="244" r="5"/></g>
+            <g id="crow" style="transform: translate(70px, 110px)">
+              <g id="crowBody">
+                <path d="M-22 0 L-44 -10 L-40 6Z" fill="#1E1631"/>
+                <ellipse cx="0" cy="0" rx="24" ry="15" fill="#2B2140"/>
+                <circle cx="20" cy="-12" r="11" fill="#2B2140"/>
+                <path d="M29 -15 L44 -10 L29 -7Z" fill="#F2A33A"/>
+                <circle cx="23" cy="-14" r="3.2" fill="#fff"/><circle cx="24" cy="-14" r="1.6" fill="#1a1a1a"/>
+                <path class="flap" d="M-8 -4 q-12 -26 -32 -22 q12 10 16 28z" fill="#3B2F57"/>
+                <path d="M-2 14 v10 M6 14 v10" stroke="#F2A33A" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g id="sparkle" opacity="0" fill="#FFF1B8" stroke="#F2A33A" stroke-width="1">
+              <path d="M120 90 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M300 118 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M190 56 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="page-text">
+          <div class="page-top">
+            <div class="story-title">प्यासा कौआ · The Thirsty Crow</div>
+            <div class="seg" role="group" aria-label="Narration language">
+              <button type="button" data-lang="hi" aria-pressed="true">हिंदी</button>
+              <button type="button" data-lang="en" aria-pressed="false">English</button>
+            </div>
+          </div>
+          <p class="line" id="line" lang="hi"></p>
+          <p class="trans" id="trans"></p>
+          <div class="gloss" id="gloss" aria-live="polite"><span class="gloss-hint">Tap a dotted word to see what it means.</span></div>
+          <div class="controls">
+            <button class="ctl" id="prev" type="button" aria-label="Previous line"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="ctl big" id="play" type="button" aria-label="Play the story"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
+            <button class="ctl" id="next" type="button" aria-label="Next line"><svg viewBox="0 0 24 24" fill="none"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="dots" id="dots" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker">Why parents choose Jugnu</div>
         <h2>The stories you grew up with, made for your child's bedtime</h2>
         <p class="sub">Free video apps are built to keep children watching. Jugnu is built to help them wind down.</p>
       </div>
       <div class="cards">
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" stroke="#E8590C" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#E8590C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" stroke="#FFB067" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#FFB067" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>Safe and calm</h3>
           <p>No ads, no endless autoplay, no surprises. Bedtime mode warms and dims the screen, and every story ends gently.</p>
         </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h9M8.5 3v2m2.5 0c-.8 4-3.4 7-7 8.5m2.5-5c1.2 2.2 3 3.8 5 4.8" stroke="#E8590C" stroke-width="2" stroke-linecap="round"/><path d="m12 21 4.5-10L21 21m-7.5-3h6" stroke="#E8590C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Your language, spoken naturally</h3>
-          <p>Hindi narration that sounds warm and human, not robotic. Tamil, Telugu, Bengali, Marathi and Gujarati are next: tell us which one you want.</p>
+        <div class="card reveal d1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h9M8.5 3v2m2.5 0c-.8 4-3.4 7-7 8.5m2.5-5c1.2 2.2 3 3.8 5 4.8" stroke="#FFB067" stroke-width="2" stroke-linecap="round"/><path d="m12 21 4.5-10L21 21m-7.5-3h6" stroke="#FFB067" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>A voice that sounds like family</h3>
+          <p>Warm, natural Hindi narration, not a robot reading text. Tamil, Telugu, Bengali, Marathi and Gujarati come next: you tell us which first.</p>
         </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12" stroke="#E8590C" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h6M8 12h4" stroke="#E8590C" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="card reveal d2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12" stroke="#FFB067" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h6M8 12h4" stroke="#FFB067" stroke-width="2" stroke-linecap="round"/></svg></div>
           <h3>Learns while listening</h3>
-          <p>Words light up as they're spoken, with English underneath, so children abroad connect sounds, script and meaning without a lesson.</p>
+          <p>Words light up as they're read, with English underneath. Children abroad pick up sounds, script and meaning without it feeling like a lesson.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section style="padding-top:20px">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">How it works</div>
-        <h2>Three taps to a sleepy, happy child</h2>
+      <div class="section-head center reveal">
+        <div class="kicker">A five-minute ritual</div>
+        <h2>From "one more story" to fast asleep</h2>
       </div>
-      <div class="steps">
-        <div class="step"><h3>Pick tonight's story</h3><p>Classic tales chosen for ages 3–8, each about 5 minutes long.</p></div>
-        <div class="step"><h3>Watch and listen together</h3><p>Gentle animation, natural narration, and subtitles in two languages.</p></div>
-        <div class="step"><h3>Goodnight</h3><p>The screen dims and the story ends with its lesson. No "next video" waiting.</p></div>
+      <div class="ritual">
+        <div class="r-step reveal"><div class="r-ico" aria-hidden="true">📖</div><h3>Pick tonight's tale</h3><p>Short classics for ages 3–8. Each one is about five minutes long.</p></div>
+        <div class="r-step reveal d1"><div class="r-ico" aria-hidden="true">🎧</div><h3>Snuggle and listen</h3><p>Gentle pictures, a natural voice, and words in two languages.</p></div>
+        <div class="r-step reveal d2"><div class="r-ico" aria-hidden="true">🌙</div><h3>Lights down</h3><p>The screen warms and dims, the story ends with its lesson, and nothing autoplays after.</p></div>
       </div>
+      <div class="try-bed reveal"><button class="moon-btn" type="button" data-bed aria-pressed="false"><span class="m" aria-hidden="true"></span><span class="bed-text">Try bedtime mode on this page</span></button></div>
     </div>
   </section>
 
-  <section class="library">
+  <section>
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker">The library</div>
         <h2>Timeless Indian stories, beautifully retold</h2>
-        <p class="sub">We start with the classics every grandparent knows, then add festival stories and new adventures.</p>
+        <p class="sub">We begin with the classics every grandparent knows, then add festival stories and new adventures every week.</p>
       </div>
-      <div class="tales">
-        <div class="tale t1"><span>Panchatantra</span><b>The Thirsty Crow · प्यासा कौआ</b></div>
-        <div class="tale t2"><span>Panchatantra</span><b>The Monkey and the Crocodile</b></div>
-        <div class="tale t3"><span>Akbar &amp; Birbal</span><b>Birbal's Khichdi</b></div>
-        <div class="tale t4"><span>Tenali Raman</span><b>The Thieves and the Well</b></div>
+      <div class="shelf">
+        <a class="tale tilt reveal" href="#listen">
+          <svg class="art" viewBox="0 0 200 230" aria-hidden="true"><rect width="200" height="230" fill="#F08A3C"/><circle cx="150" cy="48" r="24" fill="#FFE08A"/><path d="M0 172 q100 -24 200 0 V230 H0z" fill="#C2541A"/><path d="M80 112 h40 q-2 8 4 18 q14 20 0 40 q-6 8 -24 8 q-18 0 -24 -8 q-14 -20 0 -40 q6 -10 4 -18z" fill="#8E3F18"/><g transform="translate(66 98) scale(.8)"><path d="M-22 0 L-44 -10 L-40 6Z" fill="#1E1631"/><ellipse rx="24" ry="15" fill="#2B2140"/><circle cx="20" cy="-12" r="11" fill="#2B2140"/><path d="M29 -15 L44 -10 L29 -7Z" fill="#F2A33A"/><circle cx="23" cy="-14" r="3" fill="#fff"/></g></svg>
+          <span class="badge live">▶ Listen now</span>
+          <div class="meta"><span>Panchatantra</span><b>The Thirsty Crow</b><em>प्यासा कौआ</em></div>
+        </a>
+        <div class="tale tilt reveal d1">
+          <svg class="art" viewBox="0 0 200 230" aria-hidden="true"><rect width="200" height="230" fill="#2F9E6E"/><path d="M0 150 q50 -10 100 0 t100 0 V230 H0z" fill="#1E6F8F"/><path d="M0 162 q50 -8 100 0 t100 0" stroke="#7FD1E8" stroke-width="3" fill="none" opacity=".6"/><path d="M50 154 q30 -16 70 -4 l18 -4 -10 10 q-30 12 -78 -2z" fill="#4E7A3A"/><circle cx="114" cy="148" r="3" fill="#fff"/><path d="M160 40 q-6 60 4 110" stroke="#6B4A2A" stroke-width="10" fill="none"/><circle cx="150" cy="40" r="40" fill="#1F7A47"/><circle cx="186" cy="56" r="30" fill="#1F7A47"/><g transform="translate(136 70)"><circle cy="18" r="14" fill="#8B5A2B"/><circle r="12" fill="#8B5A2B"/><circle cx="-4" cy="1" r="6" fill="#E8C49A"/><circle cx="-6" cy="-1" r="1.4" fill="#222"/><path d="M10 26 q14 8 10 24" stroke="#8B5A2B" stroke-width="4" fill="none"/></g></svg>
+          <span class="badge">Coming soon</span>
+          <div class="meta"><span>Panchatantra</span><b>The Monkey and the Crocodile</b><em>बंदर और मगरमच्छ</em></div>
+        </div>
+        <div class="tale tilt reveal d2">
+          <svg class="art" viewBox="0 0 200 230" aria-hidden="true"><rect width="200" height="230" fill="#5B4BC9"/><circle cx="40" cy="40" r="3" fill="#fff"/><circle cx="160" cy="30" r="2" fill="#fff"/><circle cx="120" cy="60" r="2" fill="#fff"/><path d="M60 40 h80 v12 h-80z" fill="#3A2C8F"/><path d="M100 54 v80" stroke="#C9B9FF" stroke-width="2" stroke-dasharray="4 5"/><path d="M78 134 h44 l-6 26 h-32z" fill="#8E3F18"/><path d="M84 134 q16 -10 32 0" fill="#FFD25E"/><path d="M74 196 q26 -22 52 0" fill="#FF8A3D"/><path d="M84 192 q16 -30 32 0" fill="#FFD25E"/><path d="M60 200 h80" stroke="#2A1F6B" stroke-width="6" stroke-linecap="round"/></svg>
+          <span class="badge">Coming soon</span>
+          <div class="meta"><span>Akbar &amp; Birbal</span><b>Birbal's Khichdi</b><em>बीरबल की खिचड़ी</em></div>
+        </div>
+        <div class="tale tilt reveal d3">
+          <svg class="art" viewBox="0 0 200 230" aria-hidden="true"><rect width="200" height="230" fill="#C73A6B"/><circle cx="150" cy="44" r="20" fill="#FFF1B8"/><circle cx="158" cy="40" r="18" fill="#C73A6B"/><path d="M0 170 q100 -16 200 0 V230 H0z" fill="#8F2250"/><ellipse cx="100" cy="150" rx="46" ry="14" fill="#5E1534"/><path d="M54 150 v-30 h92 v30" fill="#A1335E"/><ellipse cx="100" cy="120" rx="46" ry="12" fill="#5E1534"/><path d="M64 120 v-56 M136 120 v-56 M58 64 h84" stroke="#5E1534" stroke-width="6" stroke-linecap="round"/><path d="M100 64 v30" stroke="#E8D2A6" stroke-width="2"/><path d="M92 94 h16 l-3 14 h-10z" fill="#E8D2A6"/></svg>
+          <span class="badge">Coming soon</span>
+          <div class="meta"><span>Tenali Raman</span><b>The Thieves and the Well</b><em>चोर और कुआँ</em></div>
+        </div>
       </div>
-      <div class="langs" aria-label="Languages">
-        <span class="lang live">हिंदी Hindi: available first</span>
-        <span class="lang">தமிழ் Tamil</span>
-        <span class="lang">తెలుగు Telugu</span>
-        <span class="lang">বাংলা Bengali</span>
-        <span class="lang">मराठी Marathi</span>
-        <span class="lang">ગુજરાતી Gujarati</span>
+      <div class="lang-orbit reveal" aria-label="Languages">
+        <span class="lang live">हिंदी <small>Hindi · first</small></span>
+        <span class="lang">தமிழ் <small>Tamil</small></span>
+        <span class="lang">తెలుగు <small>Telugu</small></span>
+        <span class="lang">বাংলা <small>Bengali</small></span>
+        <span class="lang">मराठी <small>Marathi</small></span>
+        <span class="lang">ગુજરાતી <small>Gujarati</small></span>
       </div>
     </div>
   </section>
 
-  <section class="waitlist" id="waitlist">
+  <section id="waitlist">
     <div class="wrap wl-grid">
-      <div>
-        <div class="kicker" style="color:var(--saffron-soft)">Early access</div>
-        <h2>Be one of the first families</h2>
-        <p class="sub">Tell us a little about your family and we'll invite you as soon as the app is ready. It takes 20 seconds.</p>
+      <div class="jar-wrap reveal">
+        <div class="kicker">Early access</div>
+        <h2>Add your firefly to the jar</h2>
+        <p class="sub">Every family that joins lights up the jar a little more, and helps choose which language and stories come next.</p>
+        <svg viewBox="0 0 220 260" aria-hidden="true" id="jar">
+          <defs>
+            <radialGradient id="ffg"><stop offset="0" stop-color="#FFF8D6"/><stop offset=".3" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+            <radialGradient id="jarGlow" cx=".5" cy=".6"><stop offset="0" stop-color="#FFE08A" stop-opacity=".26"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="110" cy="160" rx="120" ry="110" fill="url(#jarGlow)" id="jarHalo" style="transition:rx 1s, ry 1s"/>
+          <rect x="62" y="28" width="96" height="22" rx="6" fill="#B4521F"/>
+          <path d="M66 34 h88" stroke="#E7A46B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M70 50 h80 q6 10 18 22 q14 16 14 40 v100 q0 30 -30 30 h-84 q-30 0 -30 -30 v-100 q0 -24 14 -40 q12 -12 18 -22z" fill="rgba(200,220,255,.07)" stroke="rgba(220,230,255,.45)" stroke-width="3"/>
+          <path d="M54 112 q-4 50 4 100" stroke="rgba(255,255,255,.3)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <g id="ffs"></g>
+        </svg>
         <ul class="perks">
           <li>Free early access before public launch</li>
-          <li>Vote on which language and stories come next</li>
+          <li>Vote on the next language and stories</li>
           <li>Founding-family price, locked in for life</li>
         </ul>
       </div>
-      <form id="wl" novalidate>
+      <form id="wl" novalidate class="reveal d1">
         <div id="wl-fields">
           <div class="field">
             <label for="email">Email</label>
@@ -327,14 +625,15 @@
               <option>I'd only use it if it were free</option>
             </select>
           </div>
-          <button class="btn" type="submit" id="submit">Join the waitlist</button>
+          <button class="btn" type="submit" id="submit">Join the waitlist ✨</button>
           <p class="error" id="err" role="alert"></p>
           <p class="fine">We'll only email you about Jugnu. No spam, unsubscribe anytime. <a href="privacy.html">Privacy policy</a></p>
         </div>
         <div class="thanks" id="thanks" role="status">
-          <div class="logo" style="justify-content:center"><span class="moon" aria-hidden="true"></span></div>
-          <h3>धन्यवाद! You're on the list.</h3>
-          <p class="sub">We'll write as soon as early access opens. Sharing Jugnu with a friend helps us bring their language sooner, too.</p>
+          <div style="font-size:42px" aria-hidden="true">✨</div>
+          <h3>धन्यवाद! Your firefly is in the jar.</h3>
+          <p>We'll write as soon as early access opens. Know a parent abroad who'd love this? Sharing Jugnu helps us bring their language sooner.</p>
+          <a class="btn" href="https://wa.me/?text=Bedtime%20stories%20in%20Hindi%20for%20kids%2C%20with%20English%20subtitles%20%F0%9F%8C%99%20https%3A%2F%2Fjugnustories.com%2F%3Futm_source%3Dwhatsapp%26utm_campaign%3Dreferral" target="_blank" rel="noopener">Share on WhatsApp</a>
         </div>
       </form>
     </div>
@@ -342,54 +641,320 @@
 
   <section>
     <div class="wrap faq">
-      <div class="section-head" style="margin-bottom:24px">
+      <div class="section-head center reveal" style="margin-bottom:28px">
         <div class="kicker">Questions</div>
         <h2>Good to know</h2>
       </div>
-      <details><summary>What age is Jugnu for?</summary><p>Stories are written for ages 3–8. Younger children enjoy the pictures and voices; older children follow the words and subtitles.</p></details>
-      <details><summary>Will it be free?</summary><p>Early access is free for families on the waitlist. After launch, a few stories stay free and a subscription unlocks the full library and new stories every week.</p></details>
-      <details><summary>Does it work offline?</summary><p>Yes. Download stories before a flight or a trip to grandma's house.</p></details>
-      <details><summary>What about my child's privacy?</summary><p>No ads, no selling data, and no child accounts. Parents control everything, and we only collect what's needed to run the app.</p></details>
-      <details><summary>Which devices?</summary><p>iPhone, iPad and Android phones and tablets.</p></details>
+      <details class="reveal"><summary>What age is Jugnu for?</summary><p>Stories are written for ages 3–8. Younger children enjoy the pictures and voices; older children follow the words and subtitles.</p></details>
+      <details class="reveal"><summary>Will it be free?</summary><p>Early access is free for families on the waitlist. After launch, a few stories stay free and a subscription unlocks the full library and new stories every week.</p></details>
+      <details class="reveal"><summary>Does it work offline?</summary><p>Yes. Download stories before a flight or a trip to grandma's house.</p></details>
+      <details class="reveal"><summary>What about my child's privacy?</summary><p>No ads, no selling data, and no child accounts. Parents control everything, and we only collect what's needed to run the app.</p></details>
+      <details class="reveal"><summary>Which devices?</summary><p>iPhone, iPad and Android phones and tablets.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> Jugnu. Stories in your family's language.</span>
-    <span><a href="privacy.html">Privacy policy</a> · <a href="#waitlist">Join the waitlist</a></span>
+    <p class="big">शुभ रात्रि. <span>Goodnight.</span></p>
+    <p>Stories in your family's language. Write to us at <a href="mailto:hello@jugnustories.com">hello@jugnustories.com</a></p>
+    <div class="links"><a href="#waitlist">Join the waitlist</a><a href="privacy.html">Privacy policy</a><span>© <span id="year"></span> Jugnu Stories</span></div>
   </div>
 </footer>
 
 <script>
-  // Where waitlist sign-ups go. Paste a Formspree form URL (https://formspree.io/f/xxxx),
-  // or any endpoint that accepts a JSON POST. Left empty, the page runs in preview mode:
-  // sign-ups are only logged to the browser console.
+  // Where waitlist sign-ups go (Formspree form endpoint, JSON POST).
   const WAITLIST_ENDPOINT = "https://formspree.io/f/meakeorg";
-
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Twinkling stars in the hero.
-  const stars = document.getElementById("stars");
-  for (let i = 0; i < 60; i++) {
-    const s = document.createElement("i");
-    s.style.left = Math.random() * 100 + "%";
-    s.style.top = Math.random() * 70 + "%";
-    s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
-    stars.appendChild(s);
-  }
+  /* ---------- Sky: stars and fireflies that drift toward your finger ---------- */
+  (() => {
+    const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
+    let W, H, flies = [], stars = [];
+    const mouse = { x: -999, y: -999, t: -1e9 };
+    const sprite = document.createElement("canvas"); sprite.width = sprite.height = 64;
+    const s = sprite.getContext("2d"), g = s.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(255,250,220,1)"); g.addColorStop(.16, "rgba(255,230,140,.95)"); g.addColorStop(.42, "rgba(255,210,100,.26)"); g.addColorStop(1, "rgba(255,200,90,0)");
+    s.fillStyle = g; s.fillRect(0, 0, 64, 64);
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = W < 700 ? 22 : 38;
+      if (flies.length !== n) flies = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, p: Math.random() * 6.3, sp: .5 + Math.random() * 1.1, r: 9 + Math.random() * 13 }));
+      stars = Array.from({ length: W < 700 ? 60 : 120 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.1 + .3, p: Math.random() * 6.3 }));
+    }
+    resize(); addEventListener("resize", resize);
+    const setMouse = e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); };
+    addEventListener("pointermove", setMouse, { passive: true });
+    addEventListener("pointerdown", setMouse, { passive: true });
+    let last = 0, running = true;
+    document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running && !reduceMotion) requestAnimationFrame(tick); });
+    function tick(t) {
+      if (!running) return;
+      const dt = Math.min(50, t - last || 16) / 16; last = t;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#fff";
+      for (const st of stars) {
+        ctx.globalAlpha = .2 + .4 * (reduceMotion ? 1 : (Math.sin(t / 900 + st.p) + 1) / 2);
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.3); ctx.fill();
+      }
+      const near = t - mouse.t < 2500;
+      for (const f of flies) {
+        if (!reduceMotion) {
+          f.vx += (Math.random() - .5) * .08 * dt; f.vy += (Math.random() - .5) * .08 * dt - .002;
+          if (near) {
+            const dx = mouse.x - f.x, dy = mouse.y - f.y, d = Math.hypot(dx, dy);
+            if (d < 260 && d > 30) { f.vx += dx / d * .045 * dt; f.vy += dy / d * .045 * dt; }
+          }
+          f.vx *= .97; f.vy *= .97; f.x += f.vx * dt; f.y += f.vy * dt;
+          if (f.x < -30) f.x = W + 30; else if (f.x > W + 30) f.x = -30;
+          if (f.y < -30) f.y = H + 30; else if (f.y > H + 30) f.y = -30;
+        }
+        ctx.globalAlpha = reduceMotion ? .6 : Math.max(0, Math.sin(t / 1000 * f.sp + f.p)) * .85 + .1;
+        ctx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+      }
+      ctx.globalAlpha = 1;
+      if (!reduceMotion) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
 
-  // Sound toggle for the demo video (browsers only autoplay muted video).
+  /* ---------- "Once upon a time" in six languages ---------- */
+  (() => {
+    if (reduceMotion) return;
+    const phrases = [
+      ["hi", "एक बार की बात है…", "Hindi"], ["ta", "ஒரு காலத்தில்…", "Tamil"], ["te", "అనగనగా ఒక ఊరిలో…", "Telugu"],
+      ["bn", "এক দেশে ছিল…", "Bengali"], ["mr", "एकदा काय झालं…", "Marathi"], ["gu", "એક વખતની વાત છે…", "Gujarati"],
+    ];
+    const el = document.getElementById("phrase"), tag = document.getElementById("phraseLang");
+    let i = 0;
+    setInterval(() => {
+      el.classList.add("out");
+      setTimeout(() => {
+        i = (i + 1) % phrases.length;
+        el.lang = phrases[i][0]; el.textContent = phrases[i][1]; tag.textContent = phrases[i][2] + " · once upon a time";
+        el.classList.remove("out");
+      }, 500);
+    }, 2800);
+  })();
+
+  /* ---------- Parallax hills and moon, 3D tilt on phone and story cards ---------- */
+  (() => {
+    if (reduceMotion) return;
+    const layers = [...document.querySelectorAll("[data-depth]")];
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = scrollY;
+        if (y < innerHeight * 1.3) for (const l of layers) l.style.transform = `translateY(${y * l.dataset.depth}px)`;
+        ticking = false;
+      });
+    }, { passive: true });
+    if (!canHover) return;
+    const tilt = (el, max) => {
+      el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = `rotateY(${x * max}deg) rotateX(${-y * max}deg)`;
+      });
+      el.addEventListener("pointerleave", () => el.style.transform = "");
+    };
+    document.querySelectorAll(".tilt").forEach(el => tilt(el, 12));
+  })();
+
+  /* ---------- Reveal on scroll ---------- */
+  (() => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(e => io.observe(e));
+  })();
+
+  /* ---------- Bedtime mode ---------- */
+  (() => {
+    const btns = [document.getElementById("bedBtn"), ...document.querySelectorAll("[data-bed]")];
+    const set = on => {
+      document.documentElement.classList.toggle("bedtime", on);
+      btns.forEach(b => b.setAttribute("aria-pressed", on));
+      document.getElementById("bedLabel").textContent = on ? "Bedtime on" : "Bedtime mode";
+      document.querySelectorAll(".bed-text").forEach(t => t.textContent = on ? "Bedtime mode is on. Tap to switch off" : "Try bedtime mode on this page");
+    };
+    btns.forEach(b => b.addEventListener("click", () => set(!document.documentElement.classList.contains("bedtime"))));
+  })();
+
+  /* ---------- Interactive storybook ---------- */
+  const story = (() => {
+    const LINES = [
+      ["एक बार गर्मी के दिनों में एक कौआ बहुत प्यासा था।", "One hot summer day, a crow was very thirsty."],
+      ["वह पानी की तलाश में इधर-उधर उड़ता रहा।", "He flew here and there, looking for water."],
+      ["आख़िरकार उसे एक बगीचे में एक घड़ा दिखा।", "At last, he saw a pot in a garden."],
+      ["लेकिन घड़े में पानी बहुत नीचे था, और उसकी चोंच वहाँ तक नहीं पहुँच पा रही थी।", "But the water was far down, and his beak could not reach it."],
+      ["कौए ने हार नहीं मानी।", "The crow did not give up."],
+      ["उसने आसपास पड़े छोटे-छोटे कंकड़ उठाए, और एक-एक करके घड़े में डालने लगा।", "He picked up little pebbles, and dropped them into the pot, one by one."],
+      ["धीरे-धीरे पानी ऊपर आ गया।", "Slowly, slowly, the water came up."],
+      ["कौए ने जी भरकर पानी पिया, और ख़ुशी से उड़ गया।", "The crow drank his fill, and flew away happily."],
+      ["जहाँ चाह, वहाँ राह!", "Where there is a will, there is a way!"],
+    ];
+    // Meanings for the dotted words: [transliteration, meaning]
+    const GLOSS = {
+      "गर्मी": ["garmī", "heat, summer"], "दिनों": ["dinoṅ", "days"], "कौआ": ["kauā", "crow"], "कौए": ["kaue", "the crow"],
+      "बहुत": ["bahut", "very"], "प्यासा": ["pyāsā", "thirsty"], "पानी": ["pānī", "water"], "तलाश": ["talāsh", "search"],
+      "इधर-उधर": ["idhar-udhar", "here and there"], "उड़ता": ["uṛtā", "flying"], "आख़िरकार": ["ākhirkār", "at last"],
+      "बगीचे": ["bagīche", "garden"], "घड़ा": ["ghaṛā", "clay pot"], "घड़े": ["ghaṛe", "the pot"], "दिखा": ["dikhā", "was seen"],
+      "लेकिन": ["lekin", "but"], "नीचे": ["nīche", "down, below"], "चोंच": ["chonch", "beak"], "हार": ["hār", "defeat (he didn't give up)"],
+      "छोटे-छोटे": ["chhoṭe-chhoṭe", "little, little"], "कंकड़": ["kankaṛ", "pebbles"], "एक-एक": ["ek-ek", "one by one"],
+      "धीरे-धीरे": ["dhīre-dhīre", "slowly, slowly"], "ऊपर": ["ūpar", "up"], "पिया": ["piyā", "drank"],
+      "ख़ुशी": ["khushī", "happiness"], "उड़": ["uṛ", "fly"], "चाह": ["chāh", "wish, will"], "राह": ["rāh", "way, path"],
+    };
+    const HINT_HI = '<span class="gloss-hint">Tap a dotted word to see what it means.</span>';
+    const HINT_EN = '<span class="gloss-hint">Switch to हिंदी to tap words for their meaning.</span>';
+    const $ = id => document.getElementById(id);
+    const lineEl = $("line"), transEl = $("trans"), glossEl = $("gloss"), dotsEl = $("dots");
+    const crow = $("crow"), crowBody = $("crowBody"), water = $("water"), sparkle = $("sparkle"), pebbles = [...$("pebbles").children];
+    const audio = new Audio(); audio.preload = "none";
+    let idx = 0, lang = "hi", playing = false, words = [], weights = [], total = 1, raf = 0, timer = 0, pebbleTimers = [];
+
+    LINES.forEach(() => dotsEl.appendChild(document.createElement("i")));
+    const src = i => `assets/audio/crow_${String(i).padStart(2, "0")}_${lang}.mp3`;
+    const clean = w => w.replace(/[।,!?.]/g, "");
+
+    function render() {
+      const [hi, en] = LINES[idx];
+      lineEl.lang = lang; transEl.lang = lang === "hi" ? "en" : "hi";
+      lineEl.textContent = ""; words = [];
+      (lang === "hi" ? hi : en).split(" ").forEach((w, k) => {
+        if (k) lineEl.appendChild(document.createTextNode(" "));
+        const span = document.createElement("span"); span.className = "w " + (playing ? "todo" : "done"); span.textContent = w;
+        const key = clean(w);
+        if (lang === "hi" && GLOSS[key]) {
+          span.classList.add("g"); span.tabIndex = 0; span.setAttribute("role", "button");
+          span.setAttribute("aria-label", `${key}: ${GLOSS[key][1]}`);
+          const show = () => { glossEl.innerHTML = `<span class="gloss-card"><b lang="hi">${key}</b><i>${GLOSS[key][0]}</i><span>${GLOSS[key][1]}</span></span>`; };
+          span.addEventListener("click", show);
+          span.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
+        }
+        lineEl.appendChild(span); words.push(span);
+      });
+      weights = words.map(w => Math.max(2, clean(w.textContent).length));
+      total = weights.reduce((a, b) => a + b, 0);
+      transEl.textContent = lang === "hi" ? en : hi;
+      [...dotsEl.children].forEach((d, k) => d.className = k === idx ? "on" : k < idx ? "seen" : "");
+      scene(idx);
+    }
+
+    function highlight() {
+      if (!playing) return;
+      if (audio.duration) {
+        const lead = .12, tail = .25;
+        const p = Math.min(1, Math.max(0, (audio.currentTime - lead) / Math.max(.3, audio.duration - lead - tail)));
+        const at = p * total; let acc = 0;
+        words.forEach((w, k) => {
+          const start = acc; acc += weights[k];
+          w.classList.toggle("on", at >= start && at < acc);
+          w.classList.toggle("done", at >= acc);
+          w.classList.toggle("todo", at < start);
+        });
+      }
+      raf = requestAnimationFrame(highlight);
+    }
+
+    function scene(i) {
+      const flying = i <= 1 || i >= 7;
+      crow.classList.toggle("resting", !flying);
+      let x = 70, y = 110, sx = 1;
+      if (i === 1) { x = 140; y = 78; }
+      if (i >= 2 && i <= 6) { x = 214; y = 128; }
+      if (i === 5) { x = 300; y = 222; sx = -1; }
+      if (i === 7) { x = 330; y = 70; }
+      if (i === 8) { x = 480; y = 10; }
+      crow.style.transform = `translate(${x}px, ${y}px)`;
+      crowBody.style.transform = `scaleX(${sx})`;
+      const high = i >= 6;
+      water.setAttribute("y", high ? 178 : 236); water.setAttribute("height", high ? 100 : 40);
+      pebbleTimers.forEach(clearTimeout); pebbleTimers = [];
+      pebbles.forEach((p, k) => {
+        if (i < 5) p.setAttribute("opacity", 0);
+        else if (i === 5 && playing) { p.setAttribute("opacity", 0); pebbleTimers.push(setTimeout(() => p.setAttribute("opacity", 1), 700 + k * 700)); }
+        else p.setAttribute("opacity", 1);
+      });
+      sparkle.setAttribute("opacity", i === 8 ? 1 : 0);
+    }
+
+    function setPlaying(on) {
+      playing = on;
+      $("playIcon").innerHTML = on ? '<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/>' : '<path d="M7 4v16l13-8z" fill="currentColor"/>';
+      $("play").setAttribute("aria-label", on ? "Pause the story" : "Play the story");
+    }
+    function playLine() {
+      cancelAnimationFrame(raf); clearTimeout(timer);
+      render();
+      audio.src = src(idx);
+      audio.play().then(() => { raf = requestAnimationFrame(highlight); }).catch(() => { setPlaying(false); render(); });
+    }
+    function pause() { audio.pause(); clearTimeout(timer); cancelAnimationFrame(raf); setPlaying(false); render(); }
+    audio.addEventListener("ended", () => {
+      cancelAnimationFrame(raf);
+      words.forEach(w => { w.classList.remove("on", "todo"); w.classList.add("done"); });
+      if (idx < LINES.length - 1) timer = setTimeout(() => { idx++; playLine(); }, 650);
+      else { setPlaying(false); finished = true; }
+    });
+    let finished = false;
+    $("play").addEventListener("click", () => {
+      if (playing) { pause(); return; }
+      if (!video.muted) { video.muted = true; soundBtn.textContent = "🔊 Tap for sound"; }
+      if (finished) { idx = 0; finished = false; }
+      setPlaying(true); playLine();
+    });
+    const go = d => {
+      idx = Math.max(0, Math.min(LINES.length - 1, idx + d)); finished = false;
+      glossEl.innerHTML = lang === "hi" ? HINT_HI : HINT_EN;
+      playing ? playLine() : render();
+    };
+    $("prev").addEventListener("click", () => go(-1));
+    $("next").addEventListener("click", () => go(1));
+    document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+      lang = b.dataset.lang;
+      document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      glossEl.innerHTML = lang === "hi" ? HINT_HI : HINT_EN;
+      playing ? playLine() : render();
+    }));
+    render();
+    return { pause: () => { if (playing) pause(); } };
+  })();
+
+  /* ---------- Hero demo video sound ---------- */
   const video = document.getElementById("demo");
   const soundBtn = document.getElementById("sound");
   soundBtn.addEventListener("click", () => {
     video.muted = !video.muted;
-    if (!video.muted) { video.currentTime = 0; video.play(); }
+    if (!video.muted) { story.pause(); video.currentTime = 0; video.play(); }
     soundBtn.textContent = video.muted ? "🔊 Tap for sound" : "🔇 Mute";
   });
 
-  // Waitlist form.
+  /* ---------- Firefly jar ---------- */
+  const jar = (() => {
+    const g = document.getElementById("ffs"), NS = "http://www.w3.org/2000/svg";
+    const add = (x, y, isNew) => {
+      const wrap = document.createElementNS(NS, "g");
+      wrap.setAttribute("transform", `translate(${x} ${y})`);
+      const inner = document.createElementNS(NS, "g");
+      inner.setAttribute("class", isNew ? "new-ff" : "ff-move");
+      if (!isNew) inner.style.animationDelay = (-Math.random() * 6).toFixed(2) + "s";
+      inner.innerHTML = `<circle r="14" fill="url(#ffg)" class="ff" style="animation-delay:${(-Math.random() * 2.4).toFixed(2)}s"/><circle r="2.2" fill="#FFF8D6"/>`;
+      wrap.appendChild(inner); g.appendChild(wrap);
+    };
+    [[86, 200], [130, 176], [104, 142], [148, 222], [74, 124], [142, 112], [110, 236], [64, 170]].forEach(([x, y]) => add(x, y));
+    return { celebrate() {
+      const halo = document.getElementById("jarHalo"); halo.setAttribute("rx", 150); halo.setAttribute("ry", 140);
+      const target = innerWidth > 960 ? document.getElementById("jar") : document.getElementById("thanks");
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      setTimeout(() => add(112, 180, true), 500);
+    } };
+  })();
+
+  /* ---------- Waitlist form ---------- */
   const form = document.getElementById("wl");
   const err = document.getElementById("err");
   form.addEventListener("submit", async (e) => {
@@ -409,7 +974,7 @@
       child_age: form.child_age.value,
       country: form.country.value,
       price_feel: form.price_feel.value,
-      // Which ad or post brought them here, for comparing channels.
+      // Which post or group brought them here, for comparing channels.
       utm_source: params.get("utm_source") || "",
       utm_campaign: params.get("utm_campaign") || "",
       utm_content: params.get("utm_content") || "",
@@ -430,10 +995,11 @@
       }
       document.getElementById("wl-fields").style.display = "none";
       document.getElementById("thanks").style.display = "block";
+      jar.celebrate();
     } catch (e2) {
       err.textContent = "Sorry, that didn't go through. Please try again in a moment.";
       err.style.display = "block";
-      btn.disabled = false; btn.textContent = "Join the waitlist";
+      btn.disabled = false; btn.textContent = "Join the waitlist ✨";
     }
   });
 </script>
