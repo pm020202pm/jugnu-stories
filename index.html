@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugnu Stories: bedtime stories in your family's language</title>
+<meta name="claude:search" content="A landing page for Jugnu, an early-access app of animated Indian bedtime stories narrated in Hindi with English subtitles. Visitors watch a demo video in a phone frame and join a waitlist form. Night-sky purple and saffron design, like a children's app launch or product waitlist page.">
+<meta name="description" content="Animated Indian stories narrated in warm, natural Hindi, with English subtitles. Safe, calm and ad-free. Join the early access waitlist.">
+<meta property="og:title" content="Jugnu Stories: bedtime stories in your family's language">
+<meta property="og:description" content="Animated Indian tales in natural Hindi with English subtitles. No ads, made for bedtime.">
+<meta property="og:image" content="assets/demo_hi.jpg">
+<meta name="theme-color" content="#1B1035">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E8590C'/%3E%3Cpath d='M38 14a18 18 0 1 0 12 30A16 16 0 0 1 38 14z' fill='%23FFF3D6'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --night: #1B1035;
+    --night-2: #2A1B52;
+    --saffron: #E8590C;
+    --saffron-soft: #FFA94D;
+    --cream: #FFF8EC;
+    --ink: #2B2238;
+    --muted: #6E6480;
+    --line: #EADFCB;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--saffron); color: #fff; text-decoration: none; border: 0;
+    font: inherit; font-weight: 700; padding: 15px 26px; border-radius: 16px; cursor: pointer;
+    box-shadow: 0 10px 24px -10px rgba(232, 89, 12, .7);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(232, 89, 12, .8); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--saffron-soft); outline-offset: 2px; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(255,169,77,.35), transparent 60%),
+      radial-gradient(800px 400px at 0% 110%, rgba(108,92,231,.45), transparent 60%),
+      linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+    color: #fff; overflow: hidden; position: relative;
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .6; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .15; } }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; position: relative; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: .2px; }
+  .logo .moon { width: 30px; height: 30px; border-radius: 50%; background: var(--saffron); position: relative; overflow: hidden; }
+  .logo .moon::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #FFF3D6; left: 10px; top: 3px; }
+  .logo small { font-weight: 600; opacity: .7; font-size: 15px; }
+  nav a.link { color: #fff; opacity: .85; text-decoration: none; font-weight: 600; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 34px 0 90px; position: relative; }
+  .eyebrow { display: inline-block; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  h1 { font-size: clamp(38px, 5.2vw, 62px); line-height: 1.06; margin: 18px 0 8px; letter-spacing: -.5px; }
+  h1 .accent { color: var(--saffron-soft); }
+  .hindi { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; color: #FFE8CC; margin: 0 0 18px; }
+  .lead { font-size: 19px; opacity: .88; max-width: 540px; margin: 0 0 28px; }
+  .hero-note { font-size: 14px; opacity: .7; margin-top: 14px; }
+
+  /* Phone with demo video */
+  .phone {
+    width: min(330px, 80vw); margin: 0 auto; position: relative;
+    border-radius: 46px; padding: 12px; background: #0d0920;
+    box-shadow: 0 0 0 2px #3c2d6b, 0 40px 80px -20px rgba(0,0,0,.6), 0 0 120px -20px rgba(255,169,77,.35);
+  }
+  .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 36px; display: block; background: #2A1B52; }
+  .sound {
+    position: absolute; right: 26px; top: 64px;
+    background: rgba(27,16,53,.8); color: #fff; border: 1px solid rgba(255,255,255,.3);
+    font: inherit; font-size: 14px; font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  .section-head { max-width: 680px; margin-bottom: 40px; }
+  .kicker { color: var(--saffron); font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; font-size: 13px; }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.3px; }
+  .sub { color: var(--muted); font-size: 18px; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .card h3 { margin: 14px 0 6px; font-size: 21px; }
+  .card p { margin: 0; color: var(--muted); }
+  .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #FFF1E3; }
+  .icon svg { width: 26px; height: 26px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+  .step { padding: 24px 24px 24px 72px; position: relative; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 22px; top: 22px; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--night); color: #fff; font-weight: 800; display: grid; place-items: center;
+  }
+  .step h3 { margin: 4px 0 4px; font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .library { background: linear-gradient(180deg, #FFF1DF, var(--cream)); }
+  .tales { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tale { border-radius: 20px; padding: 22px 20px; color: #fff; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+  .tale b { font-size: 20px; line-height: 1.2; }
+  .tale span { opacity: .85; font-size: 14px; }
+  .tale::after { content: ""; position: absolute; width: 140px; height: 140px; border-radius: 50%; right: -40px; top: -50px; background: rgba(255,255,255,.14); }
+  .t1 { background: linear-gradient(135deg, #E8590C, #C2410C); }
+  .t2 { background: linear-gradient(135deg, #2F9E44, #237032); }
+  .t3 { background: linear-gradient(135deg, #6C5CE7, #4C3DB8); }
+  .t4 { background: linear-gradient(135deg, #D6336C, #A61E4D); }
+  .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .lang { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 15px; }
+  .lang.live { background: var(--night); color: #fff; border-color: var(--night); }
+
+  /* Waitlist */
+  .waitlist { background: linear-gradient(180deg, var(--night), var(--night-2)); color: #fff; }
+  .wl-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+  .waitlist .sub { color: #D9D2F0; }
+  .perks { list-style: none; padding: 0; margin: 24px 0 0; }
+  .perks li { padding-left: 32px; position: relative; margin: 10px 0; }
+  .perks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 18px; height: 18px; border-radius: 50%; background: var(--saffron-soft); box-shadow: inset 0 0 0 5px var(--night-2); }
+  form { background: #fff; color: var(--ink); border-radius: 26px; padding: 30px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 6px; }
+  .field { margin-bottom: 18px; }
+  input[type=email], select {
+    width: 100%; font: inherit; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFFCF7; color: var(--ink);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; font-size: 15px; cursor: pointer; user-select: none; }
+  .chip input:checked + span { background: var(--night); color: #fff; border-color: var(--night); }
+  .chip input:focus-visible + span { outline: 3px solid var(--saffron-soft); outline-offset: 2px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  form .btn { width: 100%; justify-content: center; margin-top: 6px; }
+  .fine { font-size: 13px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+  .thanks { display: none; text-align: center; padding: 30px 10px; }
+  .thanks h3 { font-size: 26px; margin: 10px 0 6px; }
+  .waitlist .thanks .sub { color: var(--muted); }
+  .error { color: #C92A2A; font-size: 14px; margin-top: 10px; display: none; }
+
+  .faq { max-width: 780px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; }
+  summary { font-weight: 700; cursor: pointer; font-size: 18px; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { padding: 36px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .wl-grid { grid-template-columns: 1fr; }
+    .hero-grid { padding-bottom: 70px; text-align: center; }
+    .lead { margin-left: auto; margin-right: auto; }
+    .cards, .steps { grid-template-columns: 1fr; }
+    .tales { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr; }
+    form { padding: 22px; }
+    nav a.link { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stars i { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="moon" aria-hidden="true"></span> Jugnu <small>जुगनू</small></div>
+      <a class="link" href="#waitlist">Get early access →</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Early access · Hindi stories now, more languages next</span>
+        <h1>Bedtime stories in <span class="accent">your family's language</span></h1>
+        <p class="hindi">कहानियाँ, अपनी भाषा में</p>
+        <p class="lead">Animated Indian tales read in a warm, natural Hindi voice, with English subtitles, so your child enjoys the story and learns the language at the same time. No ads. Made for bedtime.</p>
+        <a class="btn" href="#waitlist">Join the waitlist
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="hero-note">Free early access for the first families who sign up.</p>
+      </div>
+      <div>
+        <div class="phone">
+          <video id="demo" src="assets/demo_hi.mp4" poster="assets/demo_hi.jpg" autoplay muted loop playsinline preload="metadata"
+                 aria-label="Demo: The Thirsty Crow, narrated in Hindi with English subtitles"></video>
+          <button class="sound" id="sound" type="button">🔊 Tap for sound</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Why parents choose Jugnu</div>
+        <h2>The stories you grew up with, made for your child's bedtime</h2>
+        <p class="sub">Free video apps are built to keep children watching. Jugnu is built to help them wind down.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" stroke="#E8590C" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#E8590C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Safe and calm</h3>
+          <p>No ads, no endless autoplay, no surprises. Bedtime mode warms and dims the screen, and every story ends gently.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h9M8.5 3v2m2.5 0c-.8 4-3.4 7-7 8.5m2.5-5c1.2 2.2 3 3.8 5 4.8" stroke="#E8590C" stroke-width="2" stroke-linecap="round"/><path d="m12 21 4.5-10L21 21m-7.5-3h6" stroke="#E8590C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Your language, spoken naturally</h3>
+          <p>Hindi narration that sounds warm and human, not robotic. Tamil, Telugu, Bengali, Marathi and Gujarati are next: tell us which one you want.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12" stroke="#E8590C" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h6M8 12h4" stroke="#E8590C" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Learns while listening</h3>
+          <p>Words light up as they're spoken, with English underneath, so children abroad connect sounds, script and meaning without a lesson.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">How it works</div>
+        <h2>Three taps to a sleepy, happy child</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Pick tonight's story</h3><p>Classic tales chosen for ages 3–8, each about 5 minutes long.</p></div>
+        <div class="step"><h3>Watch and listen together</h3><p>Gentle animation, natural narration, and subtitles in two languages.</p></div>
+        <div class="step"><h3>Goodnight</h3><p>The screen dims and the story ends with its lesson. No "next video" waiting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="library">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The library</div>
+        <h2>Timeless Indian stories, beautifully retold</h2>
+        <p class="sub">We start with the classics every grandparent knows, then add festival stories and new adventures.</p>
+      </div>
+      <div class="tales">
+        <div class="tale t1"><span>Panchatantra</span><b>The Thirsty Crow · प्यासा कौआ</b></div>
+        <div class="tale t2"><span>Panchatantra</span><b>The Monkey and the Crocodile</b></div>
+        <div class="tale t3"><span>Akbar &amp; Birbal</span><b>Birbal's Khichdi</b></div>
+        <div class="tale t4"><span>Tenali Raman</span><b>The Thieves and the Well</b></div>
+      </div>
+      <div class="langs" aria-label="Languages">
+        <span class="lang live">हिंदी Hindi: available first</span>
+        <span class="lang">தமிழ் Tamil</span>
+        <span class="lang">తెలుగు Telugu</span>
+        <span class="lang">বাংলা Bengali</span>
+        <span class="lang">मराठी Marathi</span>
+        <span class="lang">ગુજરાતી Gujarati</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="waitlist" id="waitlist">
+    <div class="wrap wl-grid">
+      <div>
+        <div class="kicker" style="color:var(--saffron-soft)">Early access</div>
+        <h2>Be one of the first families</h2>
+        <p class="sub">Tell us a little about your family and we'll invite you as soon as the app is ready. It takes 20 seconds.</p>
+        <ul class="perks">
+          <li>Free early access before public launch</li>
+          <li>Vote on which language and stories come next</li>
+          <li>Founding-family price, locked in for life</li>
+        </ul>
+      </div>
+      <form id="wl" novalidate>
+        <div id="wl-fields">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label>Which languages would your child listen in?</label>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="languages" value="Hindi" checked><span>Hindi</span></label>
+              <label class="chip"><input type="checkbox" name="languages" value="Tamil"><span>Tamil</span></label>
+              <label class="chip"><input type="checkbox" name="languages" value="Telugu"><span>Telugu</span></label>
+              <label class="chip"><input type="checkbox" name="languages" value="Bengali"><span>Bengali</span></label>
+              <label class="chip"><input type="checkbox" name="languages" value="Marathi"><span>Marathi</span></label>
+              <label class="chip"><input type="checkbox" name="languages" value="Gujarati"><span>Gujarati</span></label>
+              <label class="chip"><input type="checkbox" name="languages" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="age">Child's age</label>
+              <select id="age" name="child_age">
+                <option value="">Choose…</option>
+                <option>Under 3</option><option>3–5</option><option>6–8</option><option>9+</option><option>More than one child</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="country">Where do you live?</label>
+              <select id="country" name="country">
+                <option value="">Choose…</option>
+                <option>USA</option><option>UK</option><option>Canada</option><option>UAE / Gulf</option>
+                <option>Australia / NZ</option><option>Singapore</option><option>Europe</option><option>India</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="price">If Jugnu had a new story every week, what would feel fair?</label>
+            <select id="price" name="price_feel">
+              <option value="">Choose…</option>
+              <option>$4.99 / month</option>
+              <option>$39.99 / year</option>
+              <option>A one-time purchase</option>
+              <option>I'd only use it if it were free</option>
+            </select>
+          </div>
+          <button class="btn" type="submit" id="submit">Join the waitlist</button>
+          <p class="error" id="err" role="alert"></p>
+          <p class="fine">We'll only email you about Jugnu. No spam, unsubscribe anytime. <a href="privacy.html">Privacy policy</a></p>
+        </div>
+        <div class="thanks" id="thanks" role="status">
+          <div class="logo" style="justify-content:center"><span class="moon" aria-hidden="true"></span></div>
+          <h3>धन्यवाद! You're on the list.</h3>
+          <p class="sub">We'll write as soon as early access opens. Sharing Jugnu with a friend helps us bring their language sooner, too.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <div class="section-head" style="margin-bottom:24px">
+        <div class="kicker">Questions</div>
+        <h2>Good to know</h2>
+      </div>
+      <details><summary>What age is Jugnu for?</summary><p>Stories are written for ages 3–8. Younger children enjoy the pictures and voices; older children follow the words and subtitles.</p></details>
+      <details><summary>Will it be free?</summary><p>Early access is free for families on the waitlist. After launch, a few stories stay free and a subscription unlocks the full library and new stories every week.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. Download stories before a flight or a trip to grandma's house.</p></details>
+      <details><summary>What about my child's privacy?</summary><p>No ads, no selling data, and no child accounts. Parents control everything, and we only collect what's needed to run the app.</p></details>
+      <details><summary>Which devices?</summary><p>iPhone, iPad and Android phones and tablets.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Jugnu. Stories in your family's language.</span>
+    <span><a href="privacy.html">Privacy policy</a> · <a href="#waitlist">Join the waitlist</a></span>
+  </div>
+</footer>
+
+<script>
+  // Where waitlist sign-ups go. Paste a Formspree form URL (https://formspree.io/f/xxxx),
+  // or any endpoint that accepts a JSON POST. Left empty, the page runs in preview mode:
+  // sign-ups are only logged to the browser console.
+  const WAITLIST_ENDPOINT = "";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Twinkling stars in the hero.
+  const stars = document.getElementById("stars");
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 70 + "%";
+    s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
+    stars.appendChild(s);
+  }
+
+  // Sound toggle for the demo video (browsers only autoplay muted video).
+  const video = document.getElementById("demo");
+  const soundBtn = document.getElementById("sound");
+  soundBtn.addEventListener("click", () => {
+    video.muted = !video.muted;
+    if (!video.muted) { video.currentTime = 0; video.play(); }
+    soundBtn.textContent = video.muted ? "🔊 Tap for sound" : "🔇 Mute";
+  });
+
+  // Waitlist form.
+  const form = document.getElementById("wl");
+  const err = document.getElementById("err");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.style.display = "none";
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      err.textContent = "Please enter a valid email address.";
+      err.style.display = "block";
+      form.email.focus();
+      return;
+    }
+    const params = new URLSearchParams(location.search);
+    const data = {
+      email,
+      languages: [...form.querySelectorAll('input[name=languages]:checked')].map(i => i.value).join(", "),
+      child_age: form.child_age.value,
+      country: form.country.value,
+      price_feel: form.price_feel.value,
+      // Which ad or post brought them here, for comparing channels.
+      utm_source: params.get("utm_source") || "",
+      utm_campaign: params.get("utm_campaign") || "",
+      utm_content: params.get("utm_content") || "",
+      referrer: document.referrer || "",
+    };
+    const btn = document.getElementById("submit");
+    btn.disabled = true; btn.textContent = "Joining…";
+    try {
+      if (WAITLIST_ENDPOINT) {
+        const res = await fetch(WAITLIST_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error("status " + res.status);
+      } else {
+        console.info("Preview mode: waitlist sign-up not sent anywhere", data);
+      }
+      document.getElementById("wl-fields").style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+    } catch (e2) {
+      err.textContent = "Sorry, that didn't go through. Please try again in a moment.";
+      err.style.display = "block";
+      btn.disabled = false; btn.textContent = "Join the waitlist";
+    }
+  });
+</script>
+</body>
+</html>
