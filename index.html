@@ -166,8 +166,8 @@
   .page-text { padding: 34px 38px 28px; display: flex; flex-direction: column; }
   .page-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .story-title { font: 800 14px/1.2 var(--round); color: #9A5B22; text-transform: uppercase; letter-spacing: 1.2px; }
-  .seg { display: inline-flex; background: #F1E3CA; border-radius: 999px; padding: 3px; }
-  .seg button { border: 0; background: transparent; font: 700 14px/1 var(--round); padding: 8px 13px; border-radius: 999px; cursor: pointer; color: #6E5A3E; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; background: #F1E3CA; border-radius: 20px; padding: 3px; }
+  .seg button { border: 0; background: transparent; font: 700 14px/1.1 var(--round); padding: 8px 11px; border-radius: 999px; cursor: pointer; color: #6E5A3E; }
   .seg button[aria-pressed=true] { background: #2B2238; color: #fff; }
   .line { font-size: clamp(24px, 2.6vw, 31px); line-height: 1.6; font-weight: 600; margin: 22px 0 10px; min-height: 3.2em; }
   .line.swap { animation: lineIn .45s ease both; }
@@ -423,7 +423,7 @@
       <div class="section-head center reveal">
         <div class="kicker">Hear it for yourself</div>
         <h2>Press play. Tap any <span style="border-bottom:3px dotted var(--saffron-soft)">dotted word</span>.</h2>
-        <p class="sub">This is the real narration from the app: <i>The Thirsty Crow</i>, read in natural Hindi. Words light up as they're spoken, so children connect sound, script and meaning.</p>
+        <p class="sub">This is the real narration from the app: <i>The Thirsty Crow</i>, read in natural Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati or English. Words light up as they're spoken, so children connect sound, script and meaning.</p>
       </div>
       <div class="book reveal d1">
         <div class="page-art">
@@ -467,10 +467,15 @@
         </div>
         <div class="page-text">
           <div class="page-top">
-            <div class="story-title">प्यासा कौआ · The Thirsty Crow</div>
+            <div class="story-title" id="storyTitle">प्यासा कौआ · The Thirsty Crow</div>
             <div class="seg" role="group" aria-label="Narration language">
-              <button type="button" data-lang="hi" aria-pressed="true">हिंदी</button>
-              <button type="button" data-lang="en" aria-pressed="false">English</button>
+              <button type="button" data-lang="hi" lang="hi" aria-pressed="true">हिंदी</button>
+              <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+              <button type="button" data-lang="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+              <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+              <button type="button" data-lang="bn" lang="bn" aria-pressed="false">বাংলা</button>
+              <button type="button" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+              <button type="button" data-lang="gu" lang="gu" aria-pressed="false">ગુજરાતી</button>
             </div>
           </div>
           <p class="line" id="line" lang="hi"></p>
@@ -503,7 +508,7 @@
         <div class="card reveal d1">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h9M8.5 3v2m2.5 0c-.8 4-3.4 7-7 8.5m2.5-5c1.2 2.2 3 3.8 5 4.8" stroke="#FFB067" stroke-width="2" stroke-linecap="round"/><path d="m12 21 4.5-10L21 21m-7.5-3h6" stroke="#FFB067" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>A voice that sounds like family</h3>
-          <p>Warm, natural Hindi narration, not a robot reading text. Tamil, Telugu, Bengali, Marathi and Gujarati come next: you tell us which first.</p>
+          <p>Warm, natural narration in Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati and English, not a robot reading text. Try them all in the story above.</p>
         </div>
         <div class="card reveal d2">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12" stroke="#FFB067" stroke-width="2" stroke-linejoin="round"/><path d="M8 8h6M8 12h4" stroke="#FFB067" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -559,12 +564,12 @@
         </div>
       </div>
       <div class="lang-orbit reveal" aria-label="Languages">
-        <span class="lang live">हिंदी <small>Hindi · first</small></span>
-        <span class="lang">தமிழ் <small>Tamil</small></span>
-        <span class="lang">తెలుగు <small>Telugu</small></span>
-        <span class="lang">বাংলা <small>Bengali</small></span>
-        <span class="lang">मराठी <small>Marathi</small></span>
-        <span class="lang">ગુજરાતી <small>Gujarati</small></span>
+        <span class="lang live">हिंदी <small>Hindi</small></span>
+        <span class="lang live">தமிழ் <small>Tamil</small></span>
+        <span class="lang live">తెలుగు <small>Telugu</small></span>
+        <span class="lang live">বাংলা <small>Bengali</small></span>
+        <span class="lang live">मराठी <small>Marathi</small></span>
+        <span class="lang live">ગુજરાતી <small>Gujarati</small></span>
       </div>
     </div>
   </section>
@@ -799,52 +804,41 @@
 
   /* ---------- Interactive storybook ---------- */
   const story = (() => {
-    const LINES = [
-      ["एक बार गर्मी के दिनों में एक कौआ बहुत प्यासा था।", "One hot summer day, a crow was very thirsty."],
-      ["वह पानी की तलाश में इधर-उधर उड़ता रहा।", "He flew here and there, looking for water."],
-      ["आख़िरकार उसे एक बगीचे में एक घड़ा दिखा।", "At last, he saw a pot in a garden."],
-      ["लेकिन घड़े में पानी बहुत नीचे था, और उसकी चोंच वहाँ तक नहीं पहुँच पा रही थी।", "But the water was far down, and his beak could not reach it."],
-      ["कौए ने हार नहीं मानी।", "The crow did not give up."],
-      ["उसने आसपास पड़े छोटे-छोटे कंकड़ उठाए, और एक-एक करके घड़े में डालने लगा।", "He picked up little pebbles, and dropped them into the pot, one by one."],
-      ["धीरे-धीरे पानी ऊपर आ गया।", "Slowly, slowly, the water came up."],
-      ["कौए ने जी भरकर पानी पिया, और ख़ुशी से उड़ गया।", "The crow drank his fill, and flew away happily."],
-      ["जहाँ चाह, वहाँ राह!", "Where there is a will, there is a way!"],
-    ];
-    // Meanings for the dotted words: [transliteration, meaning]
-    const GLOSS = {
-      "गर्मी": ["garmī", "heat, summer"], "दिनों": ["dinoṅ", "days"], "कौआ": ["kauā", "crow"], "कौए": ["kaue", "the crow"],
-      "बहुत": ["bahut", "very"], "प्यासा": ["pyāsā", "thirsty"], "पानी": ["pānī", "water"], "तलाश": ["talāsh", "search"],
-      "इधर-उधर": ["idhar-udhar", "here and there"], "उड़ता": ["uṛtā", "flying"], "आख़िरकार": ["ākhirkār", "at last"],
-      "बगीचे": ["bagīche", "garden"], "घड़ा": ["ghaṛā", "clay pot"], "घड़े": ["ghaṛe", "the pot"], "दिखा": ["dikhā", "was seen"],
-      "लेकिन": ["lekin", "but"], "नीचे": ["nīche", "down, below"], "चोंच": ["chonch", "beak"], "हार": ["hār", "defeat (he didn't give up)"],
-      "छोटे-छोटे": ["chhoṭe-chhoṭe", "little, little"], "कंकड़": ["kankaṛ", "pebbles"], "एक-एक": ["ek-ek", "one by one"],
-      "धीरे-धीरे": ["dhīre-dhīre", "slowly, slowly"], "ऊपर": ["ūpar", "up"], "पिया": ["piyā", "drank"],
-      "ख़ुशी": ["khushī", "happiness"], "उड़": ["uṛ", "fly"], "चाह": ["chāh", "wish, will"], "राह": ["rāh", "way, path"],
-    };
-    const HINT_HI = '<span class="gloss-hint">Tap a dotted word to see what it means.</span>';
-    const HINT_EN = '<span class="gloss-hint">Switch to हिंदी to tap words for their meaning.</span>';
+    const LANGS = ["hi", "en", "ta", "te", "bn", "mr", "gu"];
+    const LINES = {"hi": ["एक बार गर्मी के दिनों में एक कौआ बहुत प्यासा था।", "वह पानी की तलाश में इधर-उधर उड़ता रहा।", "आख़िरकार उसे एक बगीचे में एक घड़ा दिखा।", "लेकिन घड़े में पानी बहुत नीचे था, और उसकी चोंच वहाँ तक नहीं पहुँच पा रही थी।", "कौए ने हार नहीं मानी।", "उसने आसपास पड़े छोटे-छोटे कंकड़ उठाए, और एक-एक करके घड़े में डालने लगा।", "धीरे-धीरे पानी ऊपर आ गया।", "कौए ने जी भरकर पानी पिया, और ख़ुशी से उड़ गया।", "जहाँ चाह, वहाँ राह!"], "en": ["One hot summer day, a crow was very thirsty.", "He flew here and there, looking for water.", "At last, he saw a pot in a garden.", "But the water was far down, and his beak could not reach it.", "The crow did not give up.", "He picked up little pebbles, and dropped them into the pot, one by one.", "Slowly, slowly, the water came up.", "The crow drank his fill, and flew away happily.", "Where there is a will, there is a way!"], "ta": ["ஒரு கோடைக்காலத்தில், ஒரு காகம் மிகவும் தாகமாக இருந்தது.", "அது தண்ணீரைத் தேடி அங்கும் இங்கும் பறந்தது.", "கடைசியில், ஒரு தோட்டத்தில் ஒரு பானையைப் பார்த்தது.", "ஆனால் பானையில் தண்ணீர் மிகவும் கீழே இருந்தது, அதன் அலகு அங்கே எட்டவில்லை.", "காகம் மனம் தளரவில்லை.", "அது அருகில் கிடந்த சிறு சிறு கற்களை எடுத்து, ஒவ்வொன்றாகப் பானையில் போட்டது.", "மெல்ல மெல்ல, தண்ணீர் மேலே வந்தது.", "காகம் வயிறு நிறையத் தண்ணீர் குடித்து, மகிழ்ச்சியாகப் பறந்து சென்றது.", "மனம் இருந்தால் மார்க்கம் உண்டு!"], "te": ["ఒక వేసవి రోజున, ఒక కాకికి చాలా దాహం వేసింది.", "అది నీళ్ళ కోసం అటూ ఇటూ ఎగిరింది.", "చివరికి, ఒక తోటలో దానికి ఒక కుండ కనిపించింది.", "కానీ కుండలో నీళ్ళు చాలా అడుగున ఉన్నాయి, దాని ముక్కు అక్కడికి అందలేదు.", "కాకి పట్టు వదల్లేదు.", "అది చుట్టూ ఉన్న చిన్న చిన్న గులకరాళ్ళను ఏరి, ఒక్కొక్కటిగా కుండలో వేసింది.", "మెల్లమెల్లగా, నీళ్ళు పైకి వచ్చాయి.", "కాకి కడుపు నిండా నీళ్ళు తాగి, సంతోషంగా ఎగిరిపోయింది.", "సంకల్పం ఉంటే, మార్గం ఉంటుంది!"], "bn": ["এক গরমের দিনে, একটি কাকের খুব তেষ্টা পেয়েছিল।", "সে জলের খোঁজে এদিক-ওদিক উড়ে বেড়াল।", "অবশেষে, একটি বাগানে সে একটি কলসি দেখতে পেল।", "কিন্তু কলসিতে জল ছিল অনেক নিচে, আর তার ঠোঁট সেখানে পৌঁছাতে পারছিল না।", "কাক হাল ছাড়ল না।", "সে আশেপাশে পড়ে থাকা ছোট ছোট নুড়ি কুড়িয়ে, একটা একটা করে কলসিতে ফেলতে লাগল।", "আস্তে আস্তে, জল উপরে উঠে এল।", "কাক প্রাণ ভরে জল খেল, আর আনন্দে উড়ে গেল।", "ইচ্ছা থাকলে উপায় হয়!"], "mr": ["एका उन्हाळ्याच्या दिवशी, एका कावळ्याला खूप तहान लागली होती.", "तो पाण्याच्या शोधात इकडे-तिकडे उडत राहिला.", "शेवटी, त्याला एका बागेत एक मडके दिसले.", "पण मडक्यात पाणी खूप खाली होते, आणि त्याची चोच तिथपर्यंत पोहोचत नव्हती.", "कावळ्याने हार मानली नाही.", "त्याने आजूबाजूचे छोटे-छोटे खडे उचलले, आणि एक-एक करून मडक्यात टाकू लागला.", "हळूहळू, पाणी वर आले.", "कावळ्याने पोटभर पाणी प्यायले, आणि आनंदाने उडून गेला.", "इच्छा तिथे मार्ग!"], "gu": ["એક ઉનાળાના દિવસે, એક કાગડાને ખૂબ તરસ લાગી હતી.", "તે પાણીની શોધમાં આમતેમ ઊડતો રહ્યો.", "છેવટે, તેને એક બગીચામાં એક માટલું દેખાયું.", "પણ માટલામાં પાણી બહુ નીચે હતું, અને તેની ચાંચ ત્યાં સુધી પહોંચતી ન હતી.", "કાગડાએ હાર ન માની.", "તેણે આસપાસ પડેલા નાના-નાના કાંકરા વીણ્યા, અને એક-એક કરીને માટલામાં નાખવા લાગ્યો.", "ધીમે ધીમે, પાણી ઉપર આવ્યું.", "કાગડાએ ધરાઈને પાણી પીધું, અને ખુશીથી ઊડી ગયો.", "જ્યાં ચાહ, ત્યાં રાહ!"]};
+    const TITLES = {"hi": "प्यासा कौआ", "en": "The Thirsty Crow", "ta": "தாகமான காகம்", "te": "దాహం వేసిన కాకి", "bn": "তৃষ্ণার্ত কাক", "mr": "तहानलेला कावळा", "gu": "તરસ્યો કાગડો"};
+    // Meanings for the dotted words, per language: word -> [transliteration, meaning]
+    const GLOSS = {"hi": {"गर्मी": ["garmī", "heat, summer"], "दिनों": ["dinoṅ", "days"], "कौआ": ["kauā", "crow"], "कौए": ["kaue", "the crow"], "बहुत": ["bahut", "very"], "प्यासा": ["pyāsā", "thirsty"], "पानी": ["pānī", "water"], "तलाश": ["talāsh", "search"], "इधर-उधर": ["idhar-udhar", "here and there"], "उड़ता": ["uṛtā", "flying"], "आख़िरकार": ["ākhirkār", "at last"], "बगीचे": ["bagīche", "garden"], "घड़ा": ["ghaṛā", "clay pot"], "घड़े": ["ghaṛe", "the pot"], "दिखा": ["dikhā", "was seen"], "लेकिन": ["lekin", "but"], "नीचे": ["nīche", "down, below"], "चोंच": ["chonch", "beak"], "हार": ["hār", "defeat (he didn't give up)"], "छोटे-छोटे": ["chhoṭe-chhoṭe", "little, little"], "कंकड़": ["kankaṛ", "pebbles"], "एक-एक": ["ek-ek", "one by one"], "धीरे-धीरे": ["dhīre-dhīre", "slowly, slowly"], "ऊपर": ["ūpar", "up"], "पिया": ["piyā", "drank"], "ख़ुशी": ["khushī", "happiness"], "उड़": ["uṛ", "fly"], "चाह": ["chāh", "wish, will"], "राह": ["rāh", "way, path"]}, "ta": {"கோடைக்காலத்தில்": ["kōṭaikkālattil", "in summertime"], "காகம்": ["kākam", "crow"], "மிகவும்": ["mikavum", "very"], "தாகமாக": ["tākamāka", "thirsty"], "தண்ணீரைத்": ["taṇṇīrai", "water"], "தண்ணீர்": ["taṇṇīr", "water"], "பறந்தது": ["paṟantatu", "flew"], "கடைசியில்": ["kaṭaiciyil", "at last"], "தோட்டத்தில்": ["tōṭṭattil", "in a garden"], "பானையைப்": ["pāṉaiyai", "the pot"], "பானையில்": ["pāṉaiyil", "in the pot"], "கீழே": ["kīḻē", "down, below"], "அலகு": ["alaku", "beak"], "கற்களை": ["kaṟkaḷai", "pebbles"], "ஒவ்வொன்றாகப்": ["ovvoṉṟāka", "one by one"], "மெல்ல": ["mella", "slowly"], "மேலே": ["mēlē", "up"], "மகிழ்ச்சியாகப்": ["makiḻcciyāka", "happily"], "மனம்": ["maṉam", "mind, will"], "மார்க்கம்": ["mārkkam", "way, path"]}, "te": {"వేసవి": ["vēsavi", "summer"], "కాకికి": ["kākiki", "to the crow"], "కాకి": ["kāki", "crow"], "చాలా": ["cālā", "very"], "దాహం": ["dāhaṁ", "thirst"], "నీళ్ళ": ["nīḷḷa", "of water"], "నీళ్ళు": ["nīḷḷu", "water"], "ఎగిరింది": ["egirindi", "flew"], "చివరికి": ["civariki", "at last"], "తోటలో": ["tōṭalō", "in a garden"], "కుండ": ["kuṇḍa", "clay pot"], "కుండలో": ["kuṇḍalō", "in the pot"], "ముక్కు": ["mukku", "beak"], "గులకరాళ్ళను": ["gulakarāḷḷanu", "pebbles"], "ఒక్కొక్కటిగా": ["okkokkaṭigā", "one by one"], "మెల్లమెల్లగా": ["mellamellagā", "slowly, slowly"], "సంతోషంగా": ["santōṣaṅgā", "happily"], "సంకల్పం": ["saṅkalpaṁ", "will, resolve"], "మార్గం": ["mārgaṁ", "way, path"]}, "bn": {"গরমের": ["gaormer", "of summer"], "কাকের": ["kāker", "the crow's"], "কাক": ["kāk", "crow"], "খুব": ["khub", "very"], "তেষ্টা": ["teṣṭā", "thirst"], "জলের": ["joler", "of water"], "জল": ["jol", "water"], "অবশেষে": ["obośeṣe", "at last"], "বাগানে": ["bāgāne", "in a garden"], "কলসি": ["kolsi", "clay pot"], "কলসিতে": ["kolsite", "in the pot"], "নিচে": ["nice", "down, below"], "ঠোঁট": ["ṭhõṭ", "beak"], "নুড়ি": ["nuṛi", "pebbles"], "আস্তে": ["āste", "slowly"], "আনন্দে": ["ānonde", "happily"], "ইচ্ছা": ["icchā", "will, wish"], "উপায়": ["upāy", "way"]}, "mr": {"उन्हाळ्याच्या": ["unhāḷyācyā", "of summer"], "कावळ्याला": ["kāvaḷyālā", "to the crow"], "कावळ्याने": ["kāvaḷyāne", "the crow"], "खूप": ["khūp", "very"], "तहान": ["tahān", "thirst"], "पाण्याच्या": ["pāṇyācyā", "of water"], "पाणी": ["pāṇī", "water"], "इकडे-तिकडे": ["ikaḍe-tikaḍe", "here and there"], "शेवटी": ["śevaṭī", "at last"], "बागेत": ["bāget", "in a garden"], "मडके": ["maḍke", "clay pot"], "मडक्यात": ["maḍkyāt", "in the pot"], "खाली": ["khālī", "down, below"], "चोच": ["coc", "beak"], "खडे": ["khaḍe", "pebbles"], "एक-एक": ["ek-ek", "one by one"], "हळूहळू": ["haḷūhaḷū", "slowly, slowly"], "आनंदाने": ["ānandāne", "happily"], "इच्छा": ["icchā", "will, wish"], "मार्ग": ["mārg", "way"]}, "gu": {"ઉનાળાના": ["unāḷānā", "of summer"], "કાગડાને": ["kāgaḍāne", "to the crow"], "કાગડાએ": ["kāgaḍāe", "the crow"], "ખૂબ": ["khūb", "very"], "તરસ": ["taras", "thirst"], "પાણીની": ["pāṇīnī", "of water"], "પાણી": ["pāṇī", "water"], "આમતેમ": ["āmtem", "here and there"], "છેવટે": ["chevaṭe", "at last"], "બગીચામાં": ["bagīcāmāṁ", "in a garden"], "માટલું": ["māṭaluṁ", "clay pot"], "માટલામાં": ["māṭalāmāṁ", "in the pot"], "નીચે": ["nīce", "down, below"], "ચાંચ": ["cāñc", "beak"], "કાંકરા": ["kāṅkarā", "pebbles"], "એક-એક": ["ek-ek", "one by one"], "ધીમે": ["dhīme", "slowly"], "ખુશીથી": ["khuśīthī", "happily"], "ચાહ": ["cāh", "wish, will"], "રાહ": ["rāh", "way, path"]}};
+    // Exact start/end of every word in each recording, measured from the audio (filled in on load).
+    let TIMES = null;
+    fetch("assets/audio/crow_timings.json").then(r => r.json()).then(t => { TIMES = t; }).catch(() => {});
+    const HINT = '<span class="gloss-hint">Tap a dotted word to see what it means.</span>';
+    const HINT_EN = '<span class="gloss-hint">Switch to another language to tap words for their meaning.</span>';
+    const hint = () => lang === "en" ? HINT_EN : HINT;
     const $ = id => document.getElementById(id);
     const lineEl = $("line"), transEl = $("trans"), glossEl = $("gloss"), dotsEl = $("dots");
     const crow = $("crow"), crowBody = $("crowBody"), water = $("water"), sparkle = $("sparkle"), pebbles = [...$("pebbles").children];
     const audio = new Audio(); audio.preload = "none";
     let shown = "", idx = 0, lang = "hi", playing = false, words = [], weights = [], total = 1, raf = 0, timer = 0, pebbleTimers = [];
 
-    LINES.forEach(() => dotsEl.appendChild(document.createElement("i")));
+    LINES.hi.forEach(() => dotsEl.appendChild(document.createElement("i")));
     const src = i => `assets/audio/crow_${String(i).padStart(2, "0")}_${lang}.mp3`;
     const clean = w => w.replace(/[।,!?.]/g, "");
 
     function render() {
-      const [hi, en] = LINES[idx];
-      lineEl.lang = lang; transEl.lang = lang === "hi" ? "en" : "hi";
+      const text = LINES[lang][idx], sub = lang === "en" ? LINES.hi[idx] : LINES.en[idx];
+      lineEl.lang = lang; transEl.lang = lang === "en" ? "hi" : "en";
+      $("storyTitle").textContent = lang === "en" ? TITLES.en : `${TITLES[lang]} · ${TITLES.en}`;
+      const gloss = GLOSS[lang] || {};
       lineEl.textContent = ""; words = [];
-      (lang === "hi" ? hi : en).split(" ").forEach((w, k) => {
+      text.split(" ").forEach((w, k) => {
         if (k) lineEl.appendChild(document.createTextNode(" "));
         const span = document.createElement("span"); span.className = "w " + (playing ? "todo" : "done"); span.textContent = w;
         const key = clean(w);
-        if (lang === "hi" && GLOSS[key]) {
+        if (gloss[key]) {
           span.classList.add("g"); span.tabIndex = 0; span.setAttribute("role", "button");
-          span.setAttribute("aria-label", `${key}: ${GLOSS[key][1]}`);
-          const show = () => { glossEl.innerHTML = `<span class="gloss-card"><b lang="hi">${key}</b><i>${GLOSS[key][0]}</i><span>${GLOSS[key][1]}</span></span>`; };
+          span.setAttribute("aria-label", `${key}: ${gloss[key][1]}`);
+          const show = () => { glossEl.innerHTML = `<span class="gloss-card"><b lang="${lang}">${key}</b><i>${gloss[key][0]}</i><span>${gloss[key][1]}</span></span>`; };
           span.addEventListener("click", show);
           span.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
         }
@@ -852,16 +846,26 @@
       });
       weights = words.map(w => Math.max(2, clean(w.textContent).length));
       total = weights.reduce((a, b) => a + b, 0);
-      transEl.textContent = lang === "hi" ? en : hi;
+      transEl.textContent = sub;
       [...dotsEl.children].forEach((d, k) => d.className = k === idx ? "on" : k < idx ? "seen" : "");
-      $("count").textContent = `${idx + 1} / ${LINES.length}`;
+      $("count").textContent = `${idx + 1} / ${LINES.hi.length}`;
       if (shown !== idx + lang) { lineEl.classList.remove("swap"); void lineEl.offsetWidth; lineEl.classList.add("swap"); shown = idx + lang; }
       scene(idx);
     }
 
     function highlight() {
       if (!playing) return;
-      if (audio.duration) {
+      const T = TIMES && TIMES[lang] && TIMES[lang][idx] && TIMES[lang][idx].words;
+      if (T && T.length === words.length) {
+        // Exact timings: a word is lit from its first sound until the next word starts.
+        const t = audio.currentTime + .05;
+        words.forEach((w, k) => {
+          const start = T[k][0], end = k < T.length - 1 ? T[k + 1][0] : T[k][1] + .25;
+          w.classList.toggle("on", t >= start && t < end);
+          w.classList.toggle("done", t >= end);
+          w.classList.toggle("todo", t < start);
+        });
+      } else if (audio.duration) {
         const lead = .12, tail = .25;
         const p = Math.min(1, Math.max(0, (audio.currentTime - lead) / Math.max(.3, audio.duration - lead - tail)));
         const at = p * total; let acc = 0;
@@ -912,7 +916,7 @@
     audio.addEventListener("ended", () => {
       cancelAnimationFrame(raf);
       words.forEach(w => { w.classList.remove("on", "todo"); w.classList.add("done"); });
-      if (idx < LINES.length - 1) timer = setTimeout(() => { idx++; playLine(); }, 650);
+      if (idx < LINES.hi.length - 1) timer = setTimeout(() => { idx++; playLine(); }, 650);
       else { setPlaying(false); finished = true; }
     });
     let finished = false;
@@ -923,8 +927,8 @@
       setPlaying(true); playLine();
     });
     const go = d => {
-      idx = Math.max(0, Math.min(LINES.length - 1, idx + d)); finished = false;
-      glossEl.innerHTML = lang === "hi" ? HINT_HI : HINT_EN;
+      idx = Math.max(0, Math.min(LINES.hi.length - 1, idx + d)); finished = false;
+      glossEl.innerHTML = hint();
       playing ? playLine() : render();
     };
     $("prev").addEventListener("click", () => go(-1));
@@ -932,7 +936,7 @@
     document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
       lang = b.dataset.lang;
       document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      glossEl.innerHTML = lang === "hi" ? HINT_HI : HINT_EN;
+      glossEl.innerHTML = hint();
       playing ? playLine() : render();
     }));
     render();
