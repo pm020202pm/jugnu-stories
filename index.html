@@ -939,6 +939,13 @@
       glossEl.innerHTML = hint();
       playing ? playLine() : render();
     }));
+    // ?lang=ta (or te, bn, mr, gu, en, hi) opens the story in that language, for links shared with a community.
+    const want = new URLSearchParams(location.search).get("lang");
+    if (want && LANGS.includes(want)) {
+      lang = want;
+      document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.lang === lang));
+      glossEl.innerHTML = hint();
+    }
     render();
     return { pause: () => { if (playing) pause(); } };
   })();
