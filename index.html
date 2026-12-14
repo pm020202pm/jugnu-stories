@@ -901,8 +901,8 @@
     const setMouse = e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); };
     addEventListener("pointermove", setMouse, { passive: true });
     addEventListener("pointerdown", setMouse, { passive: true });
-    let last = 0, running = true;
-    document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running && !reduceMotion) requestAnimationFrame(tick); });
+    let last = 0, running = !window.JUGNU_APP;  // the app shows only the story picture: no sky
+    document.addEventListener("visibilitychange", () => { running = !document.hidden && !window.JUGNU_APP; if (running && !reduceMotion) requestAnimationFrame(tick); });
     function tick(t) {
       if (!running) return;
       const dt = Math.min(50, t - last || 16) / 16; last = t;
@@ -1267,10 +1267,11 @@
     const wantStory = new URLSearchParams(location.search).get("story");
     // ?line=N opens that line; ?shot=1 shows only the picture, full window (for scene screenshots while authoring).
     const q = new URLSearchParams(location.search), wantLine = +q.get("line") || 0;
-    if (q.get("shot") || q.get("app")) { document.body.classList.add("shot"); document.body.appendChild(document.querySelector(".page-art")); }
+    const appMode = q.get("app") || window.JUGNU_APP;
+    if (q.get("shot") || appMode) { document.body.classList.add("shot"); document.body.appendChild(document.querySelector(".page-art")); }
     // App mode (?app=1): the Jugnu mobile app shows only the picture and drives it from native code,
     // which plays the audio and tells the scene which line is showing and who is talking.
-    if (q.get("app")) window.JugnuApp = {
+    if (appMode) window.JugnuApp = {
       open: async (id, data) => {
         if (!STORIES[id]) STORIES[id] = { json: true };
         if (data && STORIES[id].json) Object.assign(STORIES[id], data);
