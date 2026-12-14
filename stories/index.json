@@ -208,6 +208,110 @@
    "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 230\"><rect width=\"200\" height=\"230\" fill=\"#C73A6B\"/><circle cx=\"150\" cy=\"44\" r=\"20\" fill=\"#FFF1B8\"/><circle cx=\"158\" cy=\"40\" r=\"18\" fill=\"#C73A6B\"/><path d=\"M0 170 q100 -16 200 0 V230 H0z\" fill=\"#8F2250\"/><ellipse cx=\"100\" cy=\"150\" rx=\"46\" ry=\"14\" fill=\"#5E1534\"/><path d=\"M54 150 v-30 h92 v30\" fill=\"#A1335E\"/><ellipse cx=\"100\" cy=\"120\" rx=\"46\" ry=\"12\" fill=\"#5E1534\"/><path d=\"M64 120 v-56 M136 120 v-56 M58 64 h84\" stroke=\"#5E1534\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M100 64 v30\" stroke=\"#E8D2A6\" stroke-width=\"2\"/><path d=\"M92 94 h16 l-3 14 h-10z\" fill=\"#E8D2A6\"/></svg>",
    "minutes": 1.8,
    "rev": "5fef7aa3"
+  },
+  {
+   "id": "blue_jackal",
+   "source": "Panchatantra",
+   "titles": {
+    "hi": "नीला सियार",
+    "en": "The Blue Jackal",
+    "ta": "நீல நரி",
+    "te": "నీలి నక్క",
+    "bn": "নীল শেয়াল",
+    "mr": "निळा कोल्हा",
+    "gu": "વાદળી શિયાળ"
+   },
+   "lines": 12,
+   "langs": [
+    "bn",
+    "en",
+    "gu",
+    "hi",
+    "mr",
+    "ta",
+    "te"
+   ],
+   "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 230\"><rect width=\"200\" height=\"230\" fill=\"#22305E\"/><circle cx=\"150\" cy=\"46\" r=\"18\" fill=\"#FFF1B8\"/><circle cx=\"40\" cy=\"30\" r=\"2\" fill=\"#fff\"/><circle cx=\"90\" cy=\"50\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"120\" cy=\"22\" r=\"1.6\" fill=\"#fff\"/><path d=\"M0 176 q100 -18 200 0 V230 H0z\" fill=\"#1A4A3A\"/><g transform=\"translate(100 170)\"><path d=\"M-46 -20 q-18 -10 -26 4 q14 2 26 4z\" fill=\"#3B6FD8\"/><ellipse cx=\"-12\" cy=\"-26\" rx=\"38\" ry=\"18\" fill=\"#3B6FD8\"/><path d=\"M-36 -14 v22 M-20 -12 v22 M0 -12 v22 M14 -14 v22\" stroke=\"#2D58B4\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"-46\" r=\"17\" fill=\"#4A80E8\"/><path d=\"M20 -58 l2 -18 l10 12z M34 -60 l8 -16 l4 16z\" fill=\"#4A80E8\"/><path d=\"M42 -44 l18 4 l-16 6z\" fill=\"#4A80E8\"/><circle cx=\"36\" cy=\"-50\" r=\"2.6\" fill=\"#1B1B2E\"/><path d=\"M18 -66 l4 -10 l6 7 l6 -9 l5 10 l5 -6 l1 10z\" fill=\"#F7C548\"/></g></svg>",
+   "minutes": 1.9,
+   "rev": "d876fd78"
+  },
+  {
+   "id": "elephant_mice",
+   "source": "Panchatantra",
+   "titles": {
+    "hi": "हाथी और चूहे",
+    "en": "The Elephants and the Mice",
+    "ta": "யானைகளும் எலிகளும்",
+    "te": "ఏనుగులు, ఎలుకలు",
+    "bn": "হাতি আর ইঁদুর",
+    "mr": "हत्ती आणि उंदीर",
+    "gu": "હાથી અને ઉંદર"
+   },
+   "lines": 12,
+   "langs": [
+    "bn",
+    "en",
+    "gu",
+    "hi",
+    "mr",
+    "ta",
+    "te"
+   ],
+   "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 230\"><rect width=\"200\" height=\"230\" fill=\"#9ED3E6\"/><path d=\"M0 172 q100 -14 200 0 V230 H0z\" fill=\"#8CC56A\"/><g transform=\"translate(96 168)\"><ellipse cx=\"0\" cy=\"-48\" rx=\"50\" ry=\"36\" fill=\"#9AA3B5\"/><path d=\"M-36 -20 v24 M-14 -18 v24 M14 -18 v24 M34 -20 v24\" stroke=\"#8790A3\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"-66\" r=\"26\" fill=\"#A5AEC0\"/><ellipse cx=\"30\" cy=\"-66\" rx=\"14\" ry=\"20\" fill=\"#E9A3B3\"/><path d=\"M66 -60 q14 26 2 52\" stroke=\"#A5AEC0\" stroke-width=\"11\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"-72\" r=\"3\" fill=\"#2B2B3A\"/><path d=\"M56 -50 l14 4\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g transform=\"translate(150 196)\"><ellipse cx=\"0\" cy=\"-8\" rx=\"13\" ry=\"9\" fill=\"#8E8E9A\"/><circle cx=\"12\" cy=\"-12\" r=\"7\" fill=\"#9A9AA6\"/><circle cx=\"9\" cy=\"-19\" r=\"5\" fill=\"#E9A3B3\"/><circle cx=\"15\" cy=\"-13\" r=\"1.5\" fill=\"#222\"/><path d=\"M-12 -6 q-12 2 -14 -8\" stroke=\"#8E8E9A\" stroke-width=\"2\" fill=\"none\"/><path d=\"M4 -24 l2 -6 l3 4 l3 -5 l2 6z\" fill=\"#F7C548\"/></g></svg>",
+   "minutes": 1.8,
+   "rev": "6ee2840f"
+  },
+  {
+   "id": "birbal_crows",
+   "source": "Akbar & Birbal",
+   "titles": {
+    "hi": "बीरबल ने गिने कौए",
+    "en": "Birbal Counts the Crows",
+    "ta": "காக்கா எண்ணின பீர்பால்",
+    "te": "కాకులను లెక్కపెట్టిన బీర్బల్",
+    "bn": "বীরবলের কাক গোনা",
+    "mr": "बिरबलाने मोजले कावळे",
+    "gu": "બીરબલે ગણ્યા કાગડા"
+   },
+   "lines": 11,
+   "langs": [
+    "bn",
+    "en",
+    "gu",
+    "hi",
+    "mr",
+    "ta",
+    "te"
+   ],
+   "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 230\"><rect width=\"200\" height=\"230\" fill=\"#F6D6A8\"/><path d=\"M30 230 V110 a40 40 0 0 1 80 0 V230z\" fill=\"#C8553D\"/><path d=\"M44 230 V116 a26 26 0 0 1 52 0 V230z\" fill=\"#F6E6C8\"/><circle cx=\"70\" cy=\"74\" r=\"20\" fill=\"#FFF7EA\"/><path d=\"M0 196 h200 V230 H0z\" fill=\"#6FAE5A\"/><g fill=\"#2E2E36\"><path d=\"M130 60 q10 -12 22 0 q-10 -4 -22 0z\"/><path d=\"M160 90 q8 -10 18 0 q-8 -4 -18 0z\"/><path d=\"M120 110 q9 -11 20 0 q-9 -4 -20 0z\"/></g><g transform=\"translate(150 196)\"><path d=\"M-14 0 v-36 q14 -10 28 0 v36z\" fill=\"#F2A33A\"/><circle cx=\"0\" cy=\"-46\" r=\"12\" fill=\"#C98E5E\"/><path d=\"M-13 -52 q13 -14 26 0 q-13 -4 -26 0z\" fill=\"#E2482E\"/><circle cx=\"4\" cy=\"-47\" r=\"1.8\" fill=\"#222\"/></g></svg>",
+   "minutes": 1.4,
+   "rev": "22152465"
+  },
+  {
+   "id": "ant_dove",
+   "source": "Folk tale",
+   "titles": {
+    "hi": "चींटी और कबूतरी",
+    "en": "The Ant and the Dove",
+    "ta": "எறும்பும் புறாவும்",
+    "te": "చీమ, పావురం",
+    "bn": "পিঁপড়ে আর পায়রা",
+    "mr": "मुंगी आणि कबुतर",
+    "gu": "કીડી અને કબૂતર"
+   },
+   "lines": 12,
+   "langs": [
+    "bn",
+    "en",
+    "gu",
+    "hi",
+    "mr",
+    "ta",
+    "te"
+   ],
+   "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 230\"><rect width=\"200\" height=\"230\" fill=\"#BFE6EE\"/><path d=\"M0 150 q50 -10 100 0 t100 0 V230 H0z\" fill=\"#4FA3C7\"/><path d=\"M0 170 q50 -8 100 0 t100 0\" stroke=\"#86C8E2\" stroke-width=\"3\" fill=\"none\"/><path d=\"M150 230 V40\" stroke=\"#7A4E2A\" stroke-width=\"12\"/><circle cx=\"160\" cy=\"40\" r=\"40\" fill=\"#4E9A4E\"/><path d=\"M150 72 h-60\" stroke=\"#7A4E2A\" stroke-width=\"6\" stroke-linecap=\"round\"/><g transform=\"translate(104 70)\"><ellipse cx=\"0\" cy=\"-12\" rx=\"16\" ry=\"12\" fill=\"#F4F4F8\"/><circle cx=\"14\" cy=\"-22\" r=\"8\" fill=\"#F4F4F8\"/><path d=\"M21 -22 l7 2 l-7 2z\" fill=\"#F2A33A\"/><circle cx=\"16\" cy=\"-24\" r=\"1.6\" fill=\"#222\"/><path d=\"M-6 -16 q-14 -6 -20 4 q12 0 20 0z\" fill=\"#DADAE6\"/></g><path d=\"M60 152 q20 -14 40 0 q-20 8 -40 0z\" fill=\"#6DBE45\"/><g transform=\"translate(80 150)\"><circle cx=\"-6\" cy=\"-4\" r=\"4\" fill=\"#3A2A20\"/><circle cx=\"2\" cy=\"-5\" r=\"3.4\" fill=\"#3A2A20\"/><circle cx=\"9\" cy=\"-7\" r=\"4\" fill=\"#3A2A20\"/><circle cx=\"10\" cy=\"-8\" r=\"1\" fill=\"#fff\"/></g></svg>",
+   "minutes": 1.6,
+   "rev": "638f8fab"
   }
  ]
 }
