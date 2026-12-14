@@ -1267,7 +1267,18 @@
     const wantStory = new URLSearchParams(location.search).get("story");
     // ?line=N opens that line; ?shot=1 shows only the picture, full window (for scene screenshots while authoring).
     const q = new URLSearchParams(location.search), wantLine = +q.get("line") || 0;
-    if (q.get("shot")) { document.body.classList.add("shot"); document.body.appendChild(document.querySelector(".page-art")); }
+    if (q.get("shot") || q.get("app")) { document.body.classList.add("shot"); document.body.appendChild(document.querySelector(".page-art")); }
+    // App mode (?app=1): the Jugnu mobile app shows only the picture and drives it from native code,
+    // which plays the audio and tells the scene which line is showing and who is talking.
+    if (q.get("app")) window.JugnuApp = {
+      open: async (id, data) => {
+        if (!STORIES[id]) STORIES[id] = { json: true };
+        if (data && STORIES[id].json) Object.assign(STORIES[id], data);
+        await useStory(id); return true;
+      },
+      show: i => { idx = i; scene(i); return true; },
+      talk: who => { Scene.talk(who || null); return true; },
+    };
     (wantStory && STORIES[wantStory] && wantStory !== "crow" ? useStory(wantStory) : Promise.resolve(render())).then(() => {
       if (wantLine && LINES.hi[wantLine]) { idx = wantLine; render(); }
     });
