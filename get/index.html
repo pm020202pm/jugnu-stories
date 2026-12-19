@@ -12,6 +12,7 @@
 <meta property="og:description" content="12 stories in 7 languages. Pictures that move, words that light up. Free, no ads.">
 <meta property="og:image" content="https://jugnustories.com/assets/demo_hi.jpg">
 <meta name="theme-color" content="#1B1035">
+<script src="/assets/jt.js"></script>
 <script>
 // Smart link: one URL for ads, posts and bios. Sends each phone to its store.
 (function () {
@@ -23,6 +24,7 @@
               (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS reports as Mac
   var isAndroid = /Android/.test(ua);
   var target = isIOS ? IOS_URL : (isAndroid ? ANDROID_URL : null);
+  if (window.jt) jt("Smart Link Open", { destination: target ? (isIOS ? "app_store" : "play_store") : "choice_page" });
   if (target) {
     document.documentElement.className = "going";
     location.replace(target);
@@ -62,7 +64,7 @@
   <p class="wait">Opening the App Store…</p>
   <div class="choose">
     <p>Indian bedtime stories in Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati and English. Free, no ads, no sign-up.</p>
-    <a class="btn ios" href="https://apps.apple.com/app/id6847123445">Download on the App Store</a>
+    <a class="btn ios" data-place="get_page" href="https://apps.apple.com/app/id6847123445">Download on the App Store</a>
     <span id="androidSlot"><span class="btn android" aria-disabled="true">Android: coming soon</span></span>
     <p class="small"><a href="/">See the stories on jugnustories.com</a></p>
   </div>
@@ -70,7 +72,7 @@
 <script>
   if (window.__jugnu && window.__jugnu.android) {
     document.getElementById("androidSlot").innerHTML =
-      '<a class="btn android" href="' + window.__jugnu.android + '">Get it on Google Play</a>';
+      '<a class="btn android" data-place="get_page" href="' + window.__jugnu.android + '">Get it on Google Play</a>';
   }
 </script>
 </body>
