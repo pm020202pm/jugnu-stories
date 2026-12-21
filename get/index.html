@@ -17,8 +17,14 @@
 // Smart link: one URL for ads, posts and bios. Sends each phone to its store.
 (function () {
   var IOS_URL = "https://apps.apple.com/app/id6847123445";
-  // Set this once Jugnu is live on Google Play; until then Android sees this page.
-  var ANDROID_URL = null; // "https://play.google.com/store/apps/details?id=com.app.traveldost.travel_dost"
+  // Google Play (Jugnu ships under the old TravelDost package id). The utm_* tags
+  // ride along as the install referrer, so Play Console shows installs per campaign.
+  var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.app.traveldost.travel_dost";
+  var q = new URLSearchParams(location.search), ref = [];
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+    if (q.get(k)) ref.push(k + "=" + encodeURIComponent(q.get(k)));
+  });
+  if (ref.length) ANDROID_URL += "&referrer=" + encodeURIComponent(ref.join("&"));
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/.test(ua) ||
               (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS reports as Mac
@@ -61,7 +67,7 @@
 <main>
   <div class="glow" aria-hidden="true"></div>
   <h1>Jugnu</h1>
-  <p class="wait">Opening the App Store…</p>
+  <p class="wait">Opening the store…</p>
   <div class="choose">
     <p>Indian bedtime stories in Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati and English. Free, no ads, no sign-up.</p>
     <a class="btn ios" data-place="get_page" href="https://apps.apple.com/app/id6847123445">Download on the App Store</a>
