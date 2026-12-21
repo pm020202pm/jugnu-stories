@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jugnu Stories: bedtime stories in your family's language</title>
-<meta name="claude:search" content="A landing page for Jugnu, an early-access app of animated Indian bedtime stories narrated in Hindi with English subtitles. A night-sky page with glowing fireflies, an interactive storybook player with word-by-word Hindi highlighting, and a waitlist form. Night-sky purple and saffron design, like a children's app launch or product waitlist page.">
-<meta name="description" content="Animated Indian stories narrated in warm, natural Hindi, Tamil, Telugu, Bengali, Marathi and Gujarati, with English subtitles. Safe, calm and ad-free. Free on iPhone.">
+<meta name="claude:search" content="A landing page for Jugnu, an early-access app of animated Indian bedtime stories narrated in Hindi with English subtitles. A night-sky page with glowing fireflies, an interactive storybook player with word-by-word Hindi highlighting, and App Store and Google Play download buttons. Night-sky purple and saffron design, like a children's app launch page.">
+<meta name="description" content="Animated Indian stories narrated in warm, natural Hindi, Tamil, Telugu, Bengali, Marathi and Gujarati, with English subtitles. Safe, calm and ad-free. Free on iPhone and Android.">
 <link rel="canonical" href="https://jugnustories.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jugnustories.com/">
@@ -103,7 +103,7 @@
   .moon::before { width: 22px; height: 22px; left: 26px; top: 50px; }
   .moon::after { width: 14px; height: 14px; left: 62px; top: 30px; }
   .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; padding: 26px 0 220px; position: relative; flex: 1; }
-  .eyebrow { display: inline-flex; gap: 8px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid var(--card-line);
+  .eyebrow { white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid var(--card-line);
     padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; }
   .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 12px 3px rgba(255,224,138,.8); animation: pulse 1.8s infinite; }
   h1 { font-size: clamp(40px, 5.6vw, 70px); line-height: 1.02; margin: 18px 0 14px; letter-spacing: -1px; font-weight: 900; }
@@ -343,6 +343,18 @@
   .perks { list-style: none; padding: 0; margin: 22px 0 0; text-align: left; display: inline-block; }
   .perks li { padding-left: 30px; position: relative; margin: 10px 0; }
   .perks li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 12px 3px rgba(255,224,138,.6); }
+  .store-card { background: #FFF8EC; color: #2B2238; border-radius: 28px; padding: 34px 32px; text-align: center;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 40px 80px -30px rgba(0,0,0,.85), 0 0 120px -30px rgba(255,176,103,.4); }
+  .store-card h3 { font-size: 30px; margin: 0 0 6px; }
+  .store-sub, .store-share { color: #6E6480; margin: 0 auto; max-width: 420px; }
+  .stores { display: grid; gap: 12px; margin: 24px 0 4px; }
+  .stores .btn { justify-content: center; width: 100%; }
+  .btn-play { background: linear-gradient(180deg, #3A2B5C, #2B2238); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 12px 30px -12px rgba(43,34,56,.8); }
+  .btn-play:hover { box-shadow: 0 0 0 1px rgba(255,255,255,.16) inset, 0 16px 34px -10px rgba(43,34,56,.9); }
+  .store-card hr { border: 0; border-top: 1.5px dashed #EADFCB; margin: 26px 0 20px; }
+  .btn-soft { margin-top: 16px; font-size: 16px; padding: 12px 22px; background: linear-gradient(180deg, #2DBE6C, #1E9E57); box-shadow: 0 10px 24px -12px rgba(30,158,87,.8); }
+  .btn-soft:hover { box-shadow: 0 14px 28px -10px rgba(30,158,87,.9); }
+  .hero-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   form { background: #FFF8EC; color: #2B2238; border-radius: 28px; padding: 32px; position: relative;
     box-shadow: 0 0 0 1px rgba(255,255,255,.25), 0 40px 80px -30px rgba(0,0,0,.85), 0 0 120px -30px rgba(255,176,103,.4); }
   label { display: block; font-weight: 700; font-size: 15px; margin: 0 0 6px; }
@@ -433,13 +445,13 @@
     <nav>
       <a class="logo" href="#top"><span class="bug" aria-hidden="true"></span> Jugnu <small>जुगनू</small></a>
       <div class="nav-right">
-        <a class="nav-cta" data-place="nav" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">Get the app →</a>
+        <a class="nav-cta" data-store="auto" data-place="nav" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">Get the app →</a>
         <button class="moon-btn" id="bedBtn" type="button" aria-pressed="false" aria-label="Bedtime mode" title="Try bedtime mode: warms and dims the screen"><span class="m" aria-hidden="true"></span><span id="bedLabel">Bedtime mode</span></button>
       </div>
     </nav>
     <div class="hero-grid">
       <div>
-        <span class="eyebrow"><i aria-hidden="true"></i> Now on iPhone<span class="wide-only">· Now in Hindi, Tamil, Telugu, Bengali, Marathi &amp; Gujarati</span></span>
+        <span class="eyebrow"><i aria-hidden="true"></i> On iPhone &amp; Android<span class="wide-only">· Hindi, Tamil, Telugu, Bengali, Marathi &amp; Gujarati</span></span>
         <h1>Bedtime stories in <span class="accent">your family's language</span></h1>
         <div class="once">
           <span class="phrase round" id="phrase" lang="hi">एक बार की बात है…</span>
@@ -447,12 +459,12 @@
         </div>
         <p class="lead">Classic Indian tales, gently animated and read in a warm, natural voice, with English subtitles. Your child drifts off to the stories you grew up with, and picks up the language along the way.</p>
         <div class="hero-actions">
-          <a class="btn" data-place="hero" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">Get it on the App Store
+          <a class="btn" data-store="auto" data-android="Get it on Google Play" data-place="hero" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">Get it on the App Store
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="ghost" href="#listen"><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span>Hear a story</a>
         </div>
-        <p class="hero-note">Free on iPhone. Android coming soon. No ads, ever.</p>
+        <p class="hero-note">Free on <a data-place="hero_note" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">iPhone</a> and <a data-store="play" data-place="hero_note" href="#" target="_blank" rel="noopener">Android</a>. No ads, ever.</p>
       </div>
       <div class="phone-wrap">
         <div class="phone" id="phone">
@@ -792,13 +804,12 @@
     </div>
   </section>
 
-  <section id="waitlist">
+  <section id="download">
     <div class="wrap wl-grid">
       <div class="jar-wrap reveal">
-        <div class="kicker">Free on iPhone</div>
+        <div class="kicker">Free on iPhone &amp; Android</div>
         <h2>Take Jugnu to bed tonight</h2>
         <p class="sub">All 12 stories in 7 languages, with word meanings, bedtime mode and offline listening.</p>
-        <p style="margin-top:18px"><a class="btn" data-place="download_section" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">Download on the App Store</a></p>
         <svg viewBox="0 0 220 260" aria-hidden="true" id="jar">
           <defs>
             <radialGradient id="ffg"><stop offset="0" stop-color="#FFF8D6"/><stop offset=".3" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
@@ -817,63 +828,18 @@
           <li>New stories and languages on the way</li>
         </ul>
       </div>
-      <form id="wl" novalidate class="reveal d1">
-        <div id="wl-fields">
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-          </div>
-          <div class="field">
-            <label>Which languages would your child listen in?</label>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="languages" value="Hindi" checked><span>Hindi</span></label>
-              <label class="chip"><input type="checkbox" name="languages" value="Tamil"><span>Tamil</span></label>
-              <label class="chip"><input type="checkbox" name="languages" value="Telugu"><span>Telugu</span></label>
-              <label class="chip"><input type="checkbox" name="languages" value="Bengali"><span>Bengali</span></label>
-              <label class="chip"><input type="checkbox" name="languages" value="Marathi"><span>Marathi</span></label>
-              <label class="chip"><input type="checkbox" name="languages" value="Gujarati"><span>Gujarati</span></label>
-              <label class="chip"><input type="checkbox" name="languages" value="Other"><span>Other</span></label>
-            </div>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="age">Child's age</label>
-              <select id="age" name="child_age">
-                <option value="">Choose…</option>
-                <option>Under 3</option><option>3–5</option><option>6–8</option><option>9+</option><option>More than one child</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="country">Where do you live?</label>
-              <select id="country" name="country">
-                <option value="">Choose…</option>
-                <option>USA</option><option>UK</option><option>Canada</option><option>UAE / Gulf</option>
-                <option>Australia / NZ</option><option>Singapore</option><option>Europe</option><option>India</option><option>Other</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="price">If Jugnu had a new story every week, what would feel fair?</label>
-            <select id="price" name="price_feel">
-              <option value="">Choose…</option>
-              <option>$2.49 / month</option>
-              <option>$19.99 / year</option>
-              <option>A one-time purchase</option>
-              <option>I'd only use it if it were free</option>
-            </select>
-          </div>
-          <p class="fine" style="margin:0 0 10px">On Android? Leave your email and we'll tell you the day it arrives.</p>
-          <button class="btn" type="submit" id="submit">Tell me when it's on Android ✨</button>
-          <p class="error" id="err" role="alert"></p>
-          <p class="fine">We'll only email you about Jugnu. No spam, unsubscribe anytime. <a href="privacy.html">Privacy policy</a></p>
+      <div class="store-card reveal d1">
+        <h3>Get Jugnu free</h3>
+        <p class="store-sub">Every story in every language. No ads, no sign-up.</p>
+        <div class="stores">
+          <a class="btn" data-place="download_section" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+          <a class="btn btn-play" data-store="play" data-place="download_section" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .4.4.7.8.5L21 12.5c.4-.2.4-.8 0-1L4.8 2.1c-.4-.2-.8.1-.8.5z"/></svg>Get it on Google Play</a>
         </div>
-        <div class="thanks" id="thanks" role="status">
-          <div style="font-size:42px" aria-hidden="true">✨</div>
-          <h3>धन्यवाद! Your firefly is in the jar.</h3>
-          <p>We'll write the day Jugnu arrives on Android. Know a parent abroad who'd love this? Sharing Jugnu helps us bring their language sooner.</p>
-          <a class="btn" data-place="waitlist_thanks" href="https://wa.me/?text=Bedtime%20stories%20in%20Hindi%20for%20kids%2C%20with%20English%20subtitles%20%F0%9F%8C%99%20https%3A%2F%2Fjugnustories.com%2F%3Futm_source%3Dwhatsapp%26utm_campaign%3Dreferral" target="_blank" rel="noopener">Share on WhatsApp</a>
-        </div>
-      </form>
+        <p class="fine">iPhone and iPad · Android 7 and newer</p>
+        <hr>
+        <p class="store-share">Know a parent abroad who'd love this? Sharing Jugnu helps us bring their language sooner.</p>
+        <a class="btn btn-soft" data-place="download_card" href="https://wa.me/?text=Bedtime%20stories%20in%20Hindi%20for%20kids%2C%20with%20English%20subtitles%20%F0%9F%8C%99%20https%3A%2F%2Fjugnustories.com%2F%3Futm_source%3Dwhatsapp%26utm_campaign%3Dreferral" target="_blank" rel="noopener">Share on WhatsApp</a>
+      </div>
     </div>
   </section>
 
@@ -884,10 +850,10 @@
         <h2>Good to know</h2>
       </div>
       <details class="reveal"><summary>What age is Jugnu for?</summary><p>Stories are written for ages 3–8. Younger children enjoy the pictures and voices; older children follow the words and subtitles.</p></details>
-      <details class="reveal"><summary>Will it be free?</summary><p>Yes. The iPhone app is free, with every story in every language, no ads and no sign-up.</p></details>
+      <details class="reveal"><summary>Will it be free?</summary><p>Yes. Jugnu is free on iPhone and Android, with every story in every language, no ads and no sign-up.</p></details>
       <details class="reveal"><summary>Does it work offline?</summary><p>Yes. Download stories before a flight or a trip to grandma's house.</p></details>
       <details class="reveal"><summary>What about my child's privacy?</summary><p>No ads, no selling data, and no child accounts. Parents control everything, and we only collect what's needed to run the app.</p></details>
-      <details class="reveal"><summary>Which devices?</summary><p>iPhone now, <a data-place="faq" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">on the App Store</a>. Android is coming soon; leave your email above to hear first.</p></details>
+      <details class="reveal"><summary>Which devices?</summary><p>iPhone and iPad <a data-place="faq" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">on the App Store</a>, and Android phones and tablets (Android 7 and newer) <a data-store="play" data-place="faq" href="#" target="_blank" rel="noopener">on Google Play</a>.</p></details>
     </div>
   </section>
 </main>
@@ -896,13 +862,28 @@
   <div class="wrap">
     <p class="big">शुभ रात्रि. <span>Goodnight.</span></p>
     <p>Stories in your family's language. Write to us at <a href="mailto:hello@jugnustories.com">hello@jugnustories.com</a></p>
-    <div class="links"><a data-place="footer" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">Get the app</a><a href="privacy.html">Privacy policy</a><span>© <span id="year"></span> Jugnu Stories</span></div>
+    <div class="links"><a data-store="auto" data-place="footer" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener">Get the app</a><a href="privacy.html">Privacy policy</a><span>© <span id="year"></span> Jugnu Stories</span></div>
   </div>
 </footer>
 
 <script>
-  // Where waitlist sign-ups go (Formspree form endpoint, JSON POST).
-  const WAITLIST_ENDPOINT = "https://formspree.io/f/meakeorg";
+  /* ---------- Store links: Android phones get Google Play, everything else the App Store ---------- */
+  const IS_ANDROID = /Android/.test(navigator.userAgent);
+  const PLAY_URL = (() => {
+    // Jugnu ships under the old TravelDost package id. Visit's utm_* tags ride along as the install referrer.
+    const q = new URLSearchParams(location.search), ref = [];
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(k => { if (q.get(k)) ref.push(k + "=" + encodeURIComponent(q.get(k))); });
+    if (!ref.length) ref.push("utm_source=jugnustories.com", "utm_medium=website");
+    return "https://play.google.com/store/apps/details?id=com.app.traveldost.travel_dost&referrer=" + encodeURIComponent(ref.join("&"));
+  })();
+  const APP_URL = IS_ANDROID ? PLAY_URL : "https://apps.apple.com/app/id6847123445";
+  document.querySelectorAll("a[data-store=play]").forEach(a => a.href = PLAY_URL);
+  document.querySelectorAll("a[data-store=auto]").forEach(a => {
+    a.href = APP_URL;
+    if (IS_ANDROID && a.dataset.android && a.firstChild.nodeType === 3) a.firstChild.nodeValue = a.dataset.android;
+  });
+  // On Android, put the Google Play button first in the download card.
+  if (IS_ANDROID) { const st = document.querySelector(".stores"), pl = st && st.querySelector(".btn-play"); if (pl) st.prepend(pl); }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -1225,7 +1206,7 @@
       cancelAnimationFrame(raf); Scene.talk(null);
       words.forEach(w => { w.classList.remove("on", "todo"); w.classList.add("done"); });
       if (idx < LINES.hi.length - 1) timer = setTimeout(() => { idx++; playLine(); }, 650);
-      else { setPlaying(false); finished = true; if (window.jt) jt("Story Finish", { story: story, lang: lang }); glossEl.innerHTML = '<span class="gloss-hint">Loved it? <a data-place="story_end" href="https://apps.apple.com/app/id6847123445" target="_blank" rel="noopener" style="color:var(--glow);font-weight:800">Get all 12 stories free on iPhone →</a></span>'; }
+      else { setPlaying(false); finished = true; if (window.jt) jt("Story Finish", { story: story, lang: lang }); glossEl.innerHTML = '<span class="gloss-hint">Loved it? <a data-place="story_end" href="' + APP_URL + '" target="_blank" rel="noopener" style="color:var(--glow);font-weight:800">Get all 12 stories free on ' + (IS_ANDROID ? "Android" : "iPhone") + ' →</a></span>'; }
     });
     let finished = false;
     $("play").addEventListener("click", () => {
@@ -1346,55 +1327,6 @@
     } };
   })();
 
-  /* ---------- Waitlist form ---------- */
-  const form = document.getElementById("wl");
-  const err = document.getElementById("err");
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    err.style.display = "none";
-    const email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      err.textContent = "Please enter a valid email address.";
-      err.style.display = "block";
-      form.email.focus();
-      return;
-    }
-    const params = new URLSearchParams(location.search);
-    const data = {
-      email,
-      languages: [...form.querySelectorAll('input[name=languages]:checked')].map(i => i.value).join(", "),
-      child_age: form.child_age.value,
-      country: form.country.value,
-      price_feel: form.price_feel.value,
-      // Which post or group brought them here, for comparing channels.
-      utm_source: params.get("utm_source") || "",
-      utm_campaign: params.get("utm_campaign") || "",
-      utm_content: params.get("utm_content") || "",
-      referrer: document.referrer || "",
-    };
-    const btn = document.getElementById("submit");
-    btn.disabled = true; btn.textContent = "Joining…";
-    try {
-      if (WAITLIST_ENDPOINT) {
-        const res = await fetch(WAITLIST_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(data),
-        });
-        if (!res.ok) throw new Error("status " + res.status);
-      } else {
-        console.info("Preview mode: waitlist sign-up not sent anywhere", data);
-      }
-      if (window.jt) jt("Android Waitlist Join", { languages: data.languages, child_age: data.child_age, country: data.country });
-      document.getElementById("wl-fields").style.display = "none";
-      document.getElementById("thanks").style.display = "block";
-      jar.celebrate();
-    } catch (e2) {
-      err.textContent = "Sorry, that didn't go through. Please try again in a moment.";
-      err.style.display = "block";
-      btn.disabled = false; btn.textContent = "Tell me when it's on Android ✨";
-    }
-  });
 </script>
   <script src="assets/jt.js"></script>
   <script>jt("Page View", { page_name: "home", lang_param: new URLSearchParams(location.search).get("lang") || "" });</script>
