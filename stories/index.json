@@ -467,7 +467,33 @@
    ],
    "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 230\"><rect width=\"200\" height=\"230\" fill=\"#F6D6A8\"/><path d=\"M30 230 V110 a40 40 0 0 1 80 0 V230z\" fill=\"#C8553D\"/><path d=\"M44 230 V116 a26 26 0 0 1 52 0 V230z\" fill=\"#F6E6C8\"/><circle cx=\"70\" cy=\"74\" r=\"20\" fill=\"#FFF7EA\"/><path d=\"M0 196 h200 V230 H0z\" fill=\"#6FAE5A\"/><g fill=\"#2E2E36\"><path d=\"M130 60 q10 -12 22 0 q-10 -4 -22 0z\"/><path d=\"M160 90 q8 -10 18 0 q-8 -4 -18 0z\"/><path d=\"M120 110 q9 -11 20 0 q-9 -4 -20 0z\"/></g><g transform=\"translate(150 196)\"><path d=\"M-14 0 v-36 q14 -10 28 0 v36z\" fill=\"#F2A33A\"/><circle cx=\"0\" cy=\"-46\" r=\"12\" fill=\"#C98E5E\"/><path d=\"M-13 -52 q13 -14 26 0 q-13 -4 -26 0z\" fill=\"#E2482E\"/><circle cx=\"4\" cy=\"-47\" r=\"1.8\" fill=\"#222\"/></g></svg>",
    "minutes": 1.4,
-   "rev": "22152465"
+   "rev": "22152465",
+   "films": {
+    "hi": {
+     "video": "assets/film/birbal_crows_hi.mp4",
+     "audio": "assets/film/birbal_crows_hi.m4a",
+     "bytes": 11283040,
+     "rev": "b66e4208",
+     "starts": [
+      2.2,
+      10.672,
+      19.049,
+      28.138,
+      34.534,
+      45.008,
+      52.701,
+      63.638,
+      69.153,
+      79.371,
+      88.989
+     ]
+    }
+   },
+   "thumb": {
+    "card": "assets/film/birbal_crows_card.jpg",
+    "wide": "assets/film/birbal_crows_wide.jpg",
+    "rev": "7a1c0da9"
+   }
   },
   {
    "id": "ant_dove",
