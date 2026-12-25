@@ -335,7 +335,33 @@
    ],
    "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 230\"><rect width=\"200\" height=\"230\" fill=\"#C73A6B\"/><circle cx=\"150\" cy=\"44\" r=\"20\" fill=\"#FFF1B8\"/><circle cx=\"158\" cy=\"40\" r=\"18\" fill=\"#C73A6B\"/><path d=\"M0 170 q100 -16 200 0 V230 H0z\" fill=\"#8F2250\"/><ellipse cx=\"100\" cy=\"150\" rx=\"46\" ry=\"14\" fill=\"#5E1534\"/><path d=\"M54 150 v-30 h92 v30\" fill=\"#A1335E\"/><ellipse cx=\"100\" cy=\"120\" rx=\"46\" ry=\"12\" fill=\"#5E1534\"/><path d=\"M64 120 v-56 M136 120 v-56 M58 64 h84\" stroke=\"#5E1534\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M100 64 v30\" stroke=\"#E8D2A6\" stroke-width=\"2\"/><path d=\"M92 94 h16 l-3 14 h-10z\" fill=\"#E8D2A6\"/></svg>",
    "minutes": 1.8,
-   "rev": "5fef7aa3"
+   "rev": "5fef7aa3",
+   "films": {
+    "hi": {
+     "video": "assets/film/tenali_thieves_hi.mp4",
+     "audio": "assets/film/tenali_thieves_hi.m4a",
+     "bytes": 12638339,
+     "rev": "2e26113f",
+     "starts": [
+      2.2,
+      14.352,
+      23.577,
+      38.825,
+      49.932,
+      60.495,
+      71.086,
+      78.314,
+      89.527,
+      99.982,
+      110.144
+     ]
+    }
+   },
+   "thumb": {
+    "card": "assets/film/tenali_thieves_card.jpg",
+    "wide": "assets/film/tenali_thieves_wide.jpg",
+    "rev": "f45200c6"
+   }
   },
   {
    "id": "blue_jackal",
